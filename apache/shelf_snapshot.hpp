@@ -25,6 +25,8 @@ struct ShelfEntry {
   std::string built;
   std::int64_t size = 0;
   bool readable = true;
+  // libgeist reported the book as degraded: it opens, but parts are missing.
+  bool degraded = false;
 };
 
 struct ShelfIdentity {

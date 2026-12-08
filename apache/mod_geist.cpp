@@ -480,6 +480,9 @@ service::Catalog shelf_catalog(request_rec* r, const std::string& directory) {
     summary.built = entry.built;
     summary.size = entry.size > 0 ? static_cast<std::uint64_t>(entry.size) : 0;
     summary.readable = entry.readable;
+    summary.status = !entry.readable ? "bad"
+                     : entry.degraded ? "degraded"
+                                      : "good";
     const std::string book_path = path->second;
     sources.push_back({std::move(summary), [r, book_path]() {
       auto book = open_book_path(r, book_path);
@@ -784,6 +787,16 @@ int serve_index(request_rec* r, Book& book, const std::string& base,
       ap_rprintf(r, "<tr><td>%s</td><td>%s</td></tr>\n", name, esc(r, value));
     }
   };
+  {
+    // How far the book as a whole can be trusted, with libgeist's reason.
+    const auto status = book.document->status();
+    std::string value = status == geist::BookStatus::good       ? "Good"
+                        : status == geist::BookStatus::degraded ? "Degraded"
+                                                                : "Bad";
+    if (!book.document->status_reason().empty())
+      value += ": " + book.document->status_reason();
+    meta_row("Status", value);
+  }
   meta_row("Document Number", properties.document_number);
   // The fields BookManager's own Book Description panel shows. Each is
   // printed only when the book states it, so a book that leaves one blank --
@@ -1055,7 +1068,7 @@ a { color: var(--accent); }
   display: block; padding: 1.25rem 0 0; color: var(--fg-muted);
   font-size: .8125rem; text-align: right;
 }
-.geist-shelf-error {
+.geist-shelf-error, .geist-shelf-degraded {
   margin-left: .5rem; padding: .05rem .4rem; border-radius: .25rem;
   background: var(--bg-sunken); color: var(--fg-muted); font-size: .75rem;
 }
@@ -1223,6 +1236,10 @@ std::string render_shelf(request_rec* r, const std::string& heading,
     if (!entry.readable) {
       out += "<span class=\"geist-shelf-error\" title=\"This file is not a "
              "readable BOO book; see the server log\">unreadable</span>";
+    } else if (entry.degraded) {
+      out += "<span class=\"geist-shelf-degraded\" title=\"The book opens, "
+             "but parts of it are missing from the file; see the book "
+             "page\">degraded</span>";
     }
     out += "</td><td class=\"geist-shelf-file\">";
     out += html_escape(entry.filename);

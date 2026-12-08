@@ -202,6 +202,8 @@ std::optional<BookDetail> Catalog::book(const std::string &book_id) const {
   const auto &properties = document->book_properties();
   BookDetail result;
   static_cast<BookSummary &>(result) = selected->summary;
+  result.status = geist::to_string(document->status());
+  result.status_reason = document->status_reason();
   result.language = properties.language;
   result.format_version = properties.version;
   result.build_version = properties.build_version;

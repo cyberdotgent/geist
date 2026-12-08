@@ -22,9 +22,13 @@ struct BookSummary {
   std::string built;
   std::uint64_t size = 0;
   bool readable = false;
+  // libgeist's book status: "good", "degraded", or "bad" for a book that
+  // cannot be read.
+  std::string status = "good";
 };
 
 struct BookDetail : BookSummary {
+  std::string status_reason;
   std::string language;
   std::string format_version;
   std::string build_version;

@@ -121,6 +121,7 @@ std::vector<ShelfEntry> shelf_entries(server_rec* server, apr_pool_t* pool,
         entry.title = summary.properties.title.empty()
             ? summary.properties.short_title : summary.properties.title;
         entry.document_number = summary.properties.document_number;
+        entry.degraded = summary.status == geist::BookStatus::degraded;
         entry.built = summary.directory.date.empty()
             ? std::string() : summary.directory.date + " " + summary.directory.time;
       } catch (const std::exception& error) {

@@ -58,6 +58,9 @@ int main() {
   assert(books.find("books")->as_array().size() == 1);
   assert(books.find("books")->as_array()[0].find("id")->as_string() ==
          "manual.BOO");
+  // An unreadable book is a bad one, whatever its summary was left holding.
+  assert(books.find("books")->as_array()[0].find("status")->as_string() ==
+         "bad");
   const auto get_length = header(result, "Content-Length");
 
   result = geist_apache::rest::route(

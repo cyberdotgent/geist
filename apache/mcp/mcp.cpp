@@ -320,11 +320,13 @@ JsonValue book_summary(const service::BookSummary &value) {
                  {"documentNumber", value.document_number},
                  {"built", value.built},
                  {"size", value.size},
-                 {"readable", value.readable}});
+                 {"readable", value.readable},
+                 {"status", value.readable ? value.status : "bad"}});
 }
 
 JsonValue book_detail(const service::BookDetail &value) {
   auto result = book_summary(value).as_object();
+  result.emplace("statusReason", value.status_reason);
   result.emplace("language", value.language);
   result.emplace("formatVersion", value.format_version);
   result.emplace("buildVersion", value.build_version);

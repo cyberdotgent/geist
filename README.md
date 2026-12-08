@@ -183,7 +183,14 @@ and `ACPZMST1.BOO`; the dot is part of the match, so a file merely ending in
 those letters is not a book. Subdirectories are not followed, and dotfiles and
 everything else in the directory are ignored. A file that is not a readable
 BOO container is still listed, marked unreadable, with the reason logged
-rather than shown -- it names a local path.
+rather than shown -- it names a local path. A book that opens but lacks parts
+a complete book carries is marked degraded.
+
+Every book has a status that tells a reader how far to trust it: `good`,
+`degraded` (it opens and its text reads, but parts are missing from the file),
+or `bad` (it cannot be read). libgeist reports it with a one-line reason, the
+readers and the book page show it, and the REST and MCP book entries carry it
+as `status` and `statusReason`.
 
 It is off by default because turning it on publishes the name and title of
 every book in the directory, which only the operator can decide. It slots into

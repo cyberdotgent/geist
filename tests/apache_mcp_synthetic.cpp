@@ -398,6 +398,13 @@ void test_list_books(const std::shared_ptr<const geist::BooDocument> &document) 
   total = path(value, {"result", "structuredContent", "total"});
   require(total && total->number_text() == "2", "total counts query matches");
 
+  value = list_books(catalog, R"({"limit":1})");
+  auto *status = path(value, {"result", "structuredContent", "books"});
+  require(status && status->as_array().size() == 1 &&
+              status->as_array()[0].find("status") &&
+              status->as_array()[0].find("status")->as_string() == "good",
+          "list_books reports each book's status");
+
   value = list_books(catalog, R"({"limit":500})");
   require(ids(value).size() == 122, "limit raises the page size");
   for (const auto *invalid :

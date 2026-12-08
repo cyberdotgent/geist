@@ -32,13 +32,15 @@ void reseal(std::vector<std::uint8_t>& bytes) {
 void codec() {
   ShelfSnapshot source{"/books", "decoder-1", {
       {{1, 2, 100, 3, 4}, {"a.boo", "Title & <tag>", "DOC-1", "date time", 100, true}},
-      {{5, 6, 200, 3, 7}, {"b.boo", "Second", "DOC-2", "", 200, true}}}};
+      {{5, 6, 200, 3, 7}, {"b.boo", "Second", "DOC-2", "", 200, true, true}}}};
   const auto bytes = encode_snapshot(source);
   ShelfSnapshot output;
   require(decode_snapshot(bytes, source.directory, source.producer, output), "round trip failed");
   require(output.identities.size() == 2 &&
       output.identities[0].entry.title == source.identities[0].entry.title &&
       output.identities[1].stamp == source.identities[1].stamp, "round trip lost fields");
+  require(!output.identities[0].entry.degraded && output.identities[1].entry.degraded,
+          "round trip lost the degraded flag");
   require(!decode_snapshot(bytes, "/another", source.producer, output), "wrong directory accepted");
   require(!decode_snapshot(bytes, source.directory, "decoder-2", output), "wrong producer accepted");
   for (std::size_t length = 0; length < bytes.size(); ++length) {
@@ -49,7 +51,7 @@ void codec() {
   corrupt.back() ^= 1;
   require(!decode_snapshot(corrupt, source.directory, source.producer, output), "bad checksum accepted");
   corrupt = bytes;
-  corrupt[8] = 2;
+  corrupt[8] = 3;
   reseal(corrupt);
   require(!decode_snapshot(corrupt, source.directory, source.producer, output), "unknown version accepted");
   corrupt = bytes;

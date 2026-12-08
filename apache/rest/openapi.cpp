@@ -388,15 +388,21 @@ constexpr std::string_view document = R"OPENAPI({
       "BookSummary": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "title", "size", "readable"],
+        "required": ["id", "title", "size", "readable", "status"],
         "properties": {
           "id": {"type": "string", "description": "Exact shelf-relative filename"},
           "title": {"type": "string"},
           "documentNumber": {"type": "string"},
           "built": {"type": "string"},
           "size": {"type": "integer", "minimum": 0},
-          "readable": {"type": "boolean"}
+          "readable": {"type": "boolean"},
+          "status": {"$ref": "#/components/schemas/BookStatus"}
         }
+      },
+      "BookStatus": {
+        "type": "string",
+        "enum": ["good", "degraded", "bad"],
+        "description": "How far the book can be trusted: good; degraded (it opens, but parts are missing from the file); bad (it cannot be read)"
       },
       "BookList": {
         "type": "object",
@@ -409,7 +415,7 @@ constexpr std::string_view document = R"OPENAPI({
       "Book": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "title", "size", "readable", "language", "formatVersion", "buildVersion", "copyright", "security", "date", "authors", "topicCount", "tocCount", "resourceCount"],
+        "required": ["id", "title", "size", "readable", "status", "statusReason", "language", "formatVersion", "buildVersion", "copyright", "security", "date", "authors", "topicCount", "tocCount", "resourceCount"],
         "properties": {
           "id": {"type": "string", "description": "Exact shelf-relative filename"},
           "title": {"type": "string"},
@@ -417,6 +423,8 @@ constexpr std::string_view document = R"OPENAPI({
           "built": {"type": "string"},
           "size": {"type": "integer", "minimum": 0},
           "readable": {"type": "boolean"},
+          "status": {"$ref": "#/components/schemas/BookStatus"},
+          "statusReason": {"type": "string", "description": "Why the book is not good; empty for a good book"},
           "language": {"type": "string"},
           "formatVersion": {"type": "string"},
           "buildVersion": {"type": "string"},
