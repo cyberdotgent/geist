@@ -596,6 +596,7 @@ foreach(synthetic_test
     topic_title_display_line_synthetic
     topic_catalogue_framing_synthetic
     attached_prose_glyph_synthetic
+    prose_ledger_checkpoint_synthetic
     drawn_glyph_prose_synthetic
     prose_envelope_close_synthetic
     prose_header_evidence_synthetic

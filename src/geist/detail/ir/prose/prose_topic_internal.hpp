@@ -196,6 +196,10 @@ struct Ledger {
   const std::vector<DecodedLogicalRecordSource>* records = nullptr;
   std::vector<ProseTokenDispositionIR> entries;
   std::map<std::pair<std::uint32_t, std::size_t>, std::size_t> index;
+  // While a Checkpoint is open, the prior value of every entry `at()` hands
+  // out, so a tentative claim can be undone without copying the whole topic.
+  std::vector<std::pair<std::size_t, ProseTokenDispositionIR>>* journal =
+      nullptr;
 
   explicit Ledger(const std::vector<DecodedLogicalRecordSource>& sources)
       : records(&sources) {
@@ -209,7 +213,10 @@ struct Ledger {
       }
   }
   ProseTokenDispositionIR& at(std::size_t record, std::size_t token) {
-    return entries[index.at({(*records)[record].logical_record, token})];
+    const auto found = index.at({(*records)[record].logical_record, token});
+    if (journal != nullptr)
+      journal->emplace_back(found, entries[found]);
+    return entries[found];
   }
   bool assign(std::size_t record, std::size_t token, ProseTokenRoleIR role,
               std::string* error, std::size_t span = npos) {
@@ -238,6 +245,36 @@ struct Ledger {
     entry.span = span;
     return true;
   }
+};
+
+// Undo scope over a Ledger. Every entry handed out while it is open is
+// journalled; `rollback()` restores them, newest first. Without a rollback
+// the claims stand, and an enclosing checkpoint inherits the journal so it
+// can still undo them.
+class LedgerCheckpoint {
+public:
+  explicit LedgerCheckpoint(Ledger& ledger)
+      : ledger_(ledger), outer_(ledger.journal) {
+    ledger_.journal = &journal_;
+  }
+  LedgerCheckpoint(const LedgerCheckpoint&) = delete;
+  LedgerCheckpoint& operator=(const LedgerCheckpoint&) = delete;
+  ~LedgerCheckpoint() {
+    ledger_.journal = outer_;
+    if (outer_ != nullptr)
+      for (auto& item : journal_)
+        outer_->push_back(std::move(item));
+  }
+  void rollback() {
+    for (auto item = journal_.rbegin(); item != journal_.rend(); ++item)
+      ledger_.entries[item->first] = std::move(item->second);
+    journal_.clear();
+  }
+
+private:
+  Ledger& ledger_;
+  std::vector<std::pair<std::size_t, ProseTokenDispositionIR>>* outer_;
+  std::vector<std::pair<std::size_t, ProseTokenDispositionIR>> journal_;
 };
 
 // Gives one text token whole to `block`/`inline_index` in the ledger.

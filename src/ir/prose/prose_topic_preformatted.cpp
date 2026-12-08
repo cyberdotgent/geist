@@ -296,7 +296,7 @@ bool build_native_verbatim_block(
   }
   if (rows.empty())
     return true;
-  const auto saved = ledger.entries;
+  LedgerCheckpoint checkpoint(ledger);
   ProseBlockIR built;
   built.kind = ProseBlockKindIR::preformatted;
   const auto append_row = [&](const NativeRow &native, std::string text) {
@@ -334,7 +334,7 @@ bool build_native_verbatim_block(
                      &ignored, true)) {
       // The row's controls do not partition it: leave the ledger as it was
       // and let the caller keep its plain reading.
-      ledger.entries = saved;
+      checkpoint.rollback();
       line_rows.clear();
       return true;
     }
