@@ -9,6 +9,8 @@
 
 #include <cctype>
 #include <cstdint>
+#include <optional>
+#include <string>
 #include <stdexcept>
 #include <string_view>
 #include <utility>
@@ -461,7 +463,23 @@ JsonValue tool(std::string name, std::string description, JsonValue input) {
 
 Array tools() {
   return {
-      tool("list_books", "List books in this BOO shelf.", schema({})),
+      tool("list_books",
+           "List books in this BOO shelf, 50 at a time by default. Pass a "
+           "query (a document number such as SC41-5711, or part of a title) "
+           "rather than paging through a large shelf; pass nextCursor back "
+           "as cursor for the next page.",
+           schema(object(
+               {{"query",
+                 string_property("Case-insensitive substring of the filename "
+                                 "or title.")},
+                {"limit",
+                 object({{"type", "integer"},
+                         {"minimum", 1},
+                         {"maximum", 500},
+                         {"description",
+                          "Maximum entries to return; default 50."}})},
+                {"cursor",
+                 string_property("nextCursor from the previous call.")}}))),
       tool("get_book", "Get metadata for one shelf book.",
            schema(object({{"book",
                            string_property("Exact shelf-relative filename.")}}),
@@ -521,6 +539,86 @@ bool optional_string(const Object &arguments, std::string_view name) {
   return found == arguments.end() || found->second.is_string();
 }
 
+// A shelf can hold thousands of books, far more than a client can put in a
+// model's context, so list_books filters and pages. Books are in id order,
+// which makes a cursor -- the decimal index of the next match -- stable for a
+// given shelf and query.
+constexpr std::size_t list_books_default_limit = 50;
+constexpr std::size_t list_books_max_limit = 500;
+
+std::string ascii_lower(std::string_view value) {
+  std::string result(value);
+  for (auto &character : result)
+    if (character >= 'A' && character <= 'Z')
+      character = static_cast<char>(character - 'A' + 'a');
+  return result;
+}
+
+std::optional<std::size_t> decimal(std::string_view text, std::size_t max) {
+  if (text.empty() || text.size() > 9)
+    return std::nullopt;
+  std::size_t value = 0;
+  for (const auto character : text) {
+    if (character < '0' || character > '9')
+      return std::nullopt;
+    value = value * 10 + static_cast<std::size_t>(character - '0');
+  }
+  if (value > max)
+    return std::nullopt;
+  return value;
+}
+
+JsonValue list_books(const Object &args, const service::Catalog &catalog,
+                     bool modern) {
+  if (!exact_arguments(args, {"query", "limit", "cursor"}) ||
+      !optional_string(args, "query") || !optional_string(args, "cursor"))
+    throw InvalidToolParams("Invalid list_books arguments.");
+  std::size_t limit = list_books_default_limit;
+  if (const auto found = args.find("limit"); found != args.end()) {
+    const auto value = found->second.is_number()
+                           ? decimal(found->second.number_text(),
+                                     list_books_max_limit)
+                           : std::nullopt;
+    if (!value || *value == 0)
+      throw InvalidToolParams("limit must be an integer from 1 to 500.");
+    limit = *value;
+  }
+  const auto &books = catalog.books();
+  std::size_t start = 0;
+  if (const auto *cursor = required_string(args, "cursor")) {
+    const auto value = decimal(cursor->as_string(), books.size());
+    if (!value)
+      throw InvalidToolParams("Invalid list_books cursor.");
+    start = *value;
+  }
+  std::string query;
+  if (const auto *item = required_string(args, "query"))
+    query = ascii_lower(item->as_string());
+
+  Array page;
+  std::size_t total = 0;
+  std::optional<std::size_t> next;
+  for (std::size_t at = 0; at < books.size(); ++at) {
+    const auto &book = books[at];
+    if (!query.empty() &&
+        ascii_lower(book.id).find(query) == std::string::npos &&
+        ascii_lower(book.title).find(query) == std::string::npos)
+      continue;
+    ++total;
+    if (at < start)
+      continue;
+    if (page.size() < limit)
+      page.push_back(book_summary(book));
+    else if (!next)
+      next = at;
+  }
+  Object result = object({{"books", std::move(page)},
+                          {"total", static_cast<std::uint64_t>(total)}});
+  if (next)
+    result.emplace("nextCursor", std::to_string(*next));
+  return tool_result(std::move(result), modern);
+}
+
 JsonValue call_tool(const Object &params, const service::Catalog &catalog,
                     bool modern) {
   const auto *name_value = required_string(params, "name");
@@ -533,14 +631,8 @@ JsonValue call_tool(const Object &params, const service::Catalog &catalog,
   const auto &args =
       arguments_at == params.end() ? empty : arguments_at->second.as_object();
   const auto &name = name_value->as_string();
-  if (name == "list_books") {
-    if (!args.empty())
-      throw InvalidToolParams("list_books takes no arguments.");
-    Array books;
-    for (const auto &book : catalog.books())
-      books.push_back(book_summary(book));
-    return tool_result(object({{"books", std::move(books)}}), modern);
-  }
+  if (name == "list_books")
+    return list_books(args, catalog, modern);
   if (name != "get_book" && name != "list_topics" && name != "get_topic" &&
       name != "list_resources" && name != "get_resource")
     throw InvalidToolParams("Unknown tool name.");

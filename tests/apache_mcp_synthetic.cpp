@@ -7,8 +7,10 @@
 
 #include <filesystem>
 #include <iostream>
+#include <algorithm>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace {
 
@@ -314,6 +316,103 @@ void test_legacy(const geist_apache::service::Catalog &catalog) {
           "legacy calls retain the pre-modern result shape");
 }
 
+JsonValue list_books(const geist_apache::service::Catalog &catalog,
+                     const std::string &arguments, int *status = nullptr) {
+  auto request = modern(
+      "tools/call",
+      "{\"jsonrpc\":\"2.0\",\"id\":40,\"method\":\"tools/call\","
+      "\"params\":{\"name\":\"list_books\",\"arguments\":" +
+          arguments + "," + meta() + "}}",
+      "list_books");
+  const auto response = geist_apache::mcp::handle(request, catalog);
+  if (status)
+    *status = response.status;
+  return json(response);
+}
+
+std::vector<std::string> ids(const JsonValue &value) {
+  std::vector<std::string> result;
+  if (const auto *books = path(value, {"result", "structuredContent", "books"}))
+    for (const auto &book : books->as_array())
+      result.push_back(book.find("id")->as_string());
+  return result;
+}
+
+// A large flat shelf must not come back whole: list_books filters by
+// document number or title, pages with an opaque cursor, and reports the
+// match count.
+void test_list_books(const std::shared_ptr<const geist::BooDocument> &document) {
+  std::vector<geist_apache::service::BookSource> sources;
+  for (int number = 0; number < 120; ++number) {
+    geist_apache::service::BookSource source;
+    source.summary.id = "SC23-" + std::to_string(7000 + number) + "-00.boo";
+    source.summary.title = "Volume " + std::to_string(number);
+    source.summary.readable = true;
+    source.open = [document] { return document; };
+    sources.push_back(std::move(source));
+  }
+  for (const auto *id : {"SC41-5711-00.boo", "sc41-5711-01.boo"}) {
+    geist_apache::service::BookSource source;
+    source.summary.id = id;
+    source.summary.title = "Programming Reference";
+    source.open = [document] { return document; };
+    sources.push_back(std::move(source));
+  }
+  const geist_apache::service::Catalog catalog(std::move(sources));
+
+  auto value = list_books(catalog, "{}");
+  require(ids(value).size() == 50, "list_books defaults to 50 entries");
+  auto *total = path(value, {"result", "structuredContent", "total"});
+  require(total && total->number_text() == "122",
+          "list_books reports the match count before limiting");
+  auto *cursor = path(value, {"result", "structuredContent", "nextCursor"});
+  require(cursor && cursor->is_string(), "a partial page carries nextCursor");
+
+  // Paging with the cursor visits every book exactly once, in id order.
+  std::vector<std::string> seen;
+  std::string next;
+  for (int page = 0; page < 10; ++page) {
+    value = list_books(catalog, next.empty()
+                                    ? std::string("{\"limit\":45}")
+                                    : "{\"limit\":45,\"cursor\":\"" + next +
+                                          "\"}");
+    for (auto &id : ids(value))
+      seen.push_back(id);
+    cursor = path(value, {"result", "structuredContent", "nextCursor"});
+    if (!cursor)
+      break;
+    next = cursor->as_string();
+  }
+  require(seen.size() == 122, "cursor paging returns every book once");
+  require(std::is_sorted(seen.begin(), seen.end()),
+          "cursor paging keeps a stable order");
+
+  value = list_books(catalog, R"({"query":"SC41-5711"})");
+  require(ids(value) == std::vector<std::string>{"SC41-5711-00.boo",
+                                                 "sc41-5711-01.boo"},
+          "query matches the filename case-insensitively");
+  require(!path(value, {"result", "structuredContent", "nextCursor"}),
+          "a complete page has no nextCursor");
+  value = list_books(catalog, R"({"query":"programming REF"})");
+  require(ids(value).size() == 2, "query matches the title");
+  total = path(value, {"result", "structuredContent", "total"});
+  require(total && total->number_text() == "2", "total counts query matches");
+
+  value = list_books(catalog, R"({"limit":500})");
+  require(ids(value).size() == 122, "limit raises the page size");
+  for (const auto *invalid :
+       {R"({"limit":0})", R"({"limit":501})", R"({"limit":1.5})",
+        R"({"limit":"5"})", R"({"cursor":"not a cursor"})",
+        R"({"query":5})"}) {
+    int status = 0;
+    value = list_books(catalog, invalid, &status);
+    require(status == 400 && path(value, {"error", "code"}) &&
+                path(value, {"error", "code"})->number_text() == "-32602",
+            std::string("invalid list_books arguments are rejected: ") +
+                invalid);
+  }
+}
+
 } // namespace
 
 int main() {
@@ -333,6 +432,7 @@ int main() {
   test_transport(catalog);
   test_modern(catalog);
   test_legacy(catalog);
+  test_list_books(document);
   if (failures != 0)
     return 1;
   std::cout << "Apache MCP synthetic assertions complete\n";

@@ -238,7 +238,11 @@ not enable cross-origin browser access by default.
 current stateless MCP 2026-07-28 request model and the sessionless 2025-11-25
 initialization model for existing clients; it does not offer GET/SSE streams or
 mint session ids. Its read-only tools are `list_books`, `get_book`,
-`list_topics`, `get_topic`, `list_resources`, and `get_resource`. The same
+`list_topics`, `get_topic`, `list_resources`, and `get_resource`.
+`list_books` returns 50 books at a time by default (`limit` takes up to 500),
+matches an optional `query` against filenames and titles without regard to
+case, and reports `total` and, when more remain, a `nextCursor` to pass back as
+`cursor`. The same
 content is also available through `geist://shelf` resource templates. Requests
 with no `Origin` are accepted; a supplied origin must match the request origin.
 Use Apache `Require`, TLS and the normal virtual-host controls for access rather
