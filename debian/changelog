@@ -1,3 +1,16 @@
+geist (0.4.1) unstable; urgency=medium
+
+  * Open books built without a file-header page, whose directory is page 0,
+    instead of refusing them as interrupted copies (#99). They carry no
+    copyright text and no pictures, and the specification documents them.
+  * Report a good, degraded or bad status for every book, with a reason,
+    and show it in the Qt, macOS and Win32 readers, on the mod_geist shelf
+    and book page, and in the REST and MCP book entries.
+  * Let the MCP list_books tool filter by filename or title and page its
+    results with limit and cursor, returning 50 books by default (#98).
+
+ -- Yvan Janssens <yvanj@cyber.gent>  Tue, 08 Dec 2026 18:39:44 +0000
+
 geist (0.4.0) unstable; urgency=medium
 
   * Add the native Win32 reader: one statically linked executable around the
