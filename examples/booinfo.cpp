@@ -32,6 +32,11 @@ int main(int argc, char** argv) {
               << metadata.page_size << " bytes\n";
     std::cout << "Directory page: " << file_header.directory_page_number
               << (file_header.present ? "" : " (no file header)") << "\n";
+    std::cout << "Status: " << geist::to_string(document.status());
+    if (!document.status_reason().empty()) {
+      std::cout << " -- " << document.status_reason();
+    }
+    std::cout << "\n";
     std::cout << "Version: " << directory.version_text << "\n";
     std::cout << "Timestamp: " << directory.date << " " << directory.time
               << "\n";

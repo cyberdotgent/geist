@@ -18,6 +18,8 @@ BooBookSummary probe_book(const std::filesystem::path& path) {
   BooBookSummary summary;
   summary.metadata = std::move(prologue.metadata);
   summary.directory = std::move(prologue.directory);
+  summary.status = prologue.status;
+  summary.status_reason = std::move(prologue.status_reason);
 
   // The book's controls live in the logical records that precede the first
   // topic, and the header closes at the record filing `cdocnum=`.  Decoding

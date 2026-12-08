@@ -32,6 +32,18 @@ std::string bytes_to_hex(const std::vector<std::uint8_t>& bytes) {
   return output.str();
 }
 
+const char* to_string(BookStatus status) noexcept {
+  switch (status) {
+  case BookStatus::good:
+    return "good";
+  case BookStatus::degraded:
+    return "degraded";
+  case BookStatus::bad:
+    return "bad";
+  }
+  return "bad";
+}
+
 const char* to_string(BooPageRole role) noexcept {
   switch (role) {
   case BooPageRole::file_header:

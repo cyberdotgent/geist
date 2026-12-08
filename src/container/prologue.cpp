@@ -73,6 +73,10 @@ ContainerPrologue read_container_prologue(
           path.string());
     }
     result.file_header.present = false;
+    result.status = BookStatus::degraded;
+    result.status_reason =
+        "The file has no header page, so it carries no copyright text and "
+        "no pictures.";
   } else {
     result.file_header.unknown_0002 = read_be16(bytes, 2);
     result.file_header.unknown_0004 = read_be32(bytes, 4);

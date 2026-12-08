@@ -26,8 +26,10 @@
 #include "geist/export.hpp"
 #include "geist/metadata.hpp"
 #include "geist/properties.hpp"
+#include "geist/status.hpp"
 
 #include <filesystem>
+#include <string>
 
 namespace geist {
 
@@ -41,6 +43,9 @@ struct BooBookSummary {
   BooDirectory directory;
   // Title, document number, authors and the rest of the book's own controls.
   BooBookProperties properties;
+  // How far the book as a whole can be trusted; see geist/status.hpp.
+  BookStatus status = BookStatus::good;
+  std::string status_reason;
 };
 
 // Reads `path`'s identity without building topic, TOC or resource indexes.

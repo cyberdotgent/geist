@@ -203,6 +203,8 @@ struct ContainerPrologue {
   BooMetadata metadata;
   BooPage0Header file_header;
   BooDirectory directory;
+  BookStatus status = BookStatus::good;
+  std::string status_reason;
 };
 ContainerPrologue read_container_prologue(
     const std::vector<std::uint8_t>& bytes,

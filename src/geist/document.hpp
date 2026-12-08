@@ -11,6 +11,7 @@
 #include "geist/properties.hpp"
 #include "geist/render_diagnostic.hpp"
 #include "geist/resource.hpp"
+#include "geist/status.hpp"
 #include "geist/toc.hpp"
 
 #include <cstdint>
@@ -78,6 +79,10 @@ public:
 
   GEIST_API const BooMetadata& metadata() const noexcept;
   GEIST_API const BooPage0Header& file_header() const noexcept;
+  // How far the book as a whole can be trusted, from container facts read at
+  // open; see geist/status.hpp. The reason is empty for a `good` book.
+  GEIST_API BookStatus status() const noexcept;
+  GEIST_API const std::string& status_reason() const noexcept;
   GEIST_API const BooDirectory& directory() const noexcept;
   GEIST_API const BooBookProperties& book_properties() const noexcept;
   GEIST_API const std::vector<BooPageRun>& page_runs() const noexcept;
@@ -159,6 +164,8 @@ private:
   BooMetadata metadata_;
   BooPage0Header file_header_;
   BooDirectory directory_;
+  BookStatus status_ = BookStatus::good;
+  std::string status_reason_;
   BooBookProperties book_properties_;
   std::vector<BooPageRun> page_runs_;
   // Filled once and published atomically; see the thread-safety note above

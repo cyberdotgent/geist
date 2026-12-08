@@ -64,6 +64,10 @@ void headerless_books() {
             "a headerless book's directory fields were not read");
     require(parsed.directory.last_page_number == 3,
             "a headerless book's last logical page was not read");
+    require(parsed.status == geist::BookStatus::degraded,
+            "a headerless book was not reported as degraded");
+    require(!parsed.status_reason.empty(),
+            "a degraded book carries no reason");
   }
   {
     // The ordinary layout still reports its header as present.
@@ -73,6 +77,9 @@ void headerless_books() {
     const auto parsed =
         geist::detail::read_container_prologue(bytes, "header.boo");
     require(parsed.file_header.present, "a file header was not reported");
+    require(parsed.status == geist::BookStatus::good &&
+                parsed.status_reason.empty(),
+            "a book with a file header was not reported as good");
     require(parsed.directory.page_number == 1, "directory page changed");
   }
   // An interrupted copy is still refused: page 0 is all zero, so it is

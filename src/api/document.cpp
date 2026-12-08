@@ -216,6 +216,8 @@ BooDocument BooDocument::open(const std::filesystem::path& path) {
   document.metadata_ = std::move(prologue.metadata);
   document.file_header_ = std::move(prologue.file_header);
   document.directory_ = std::move(prologue.directory);
+  document.status_ = prologue.status;
+  document.status_reason_ = std::move(prologue.status_reason);
 
   context->directory = document.directory_;
   context->content_page_record_starts =
@@ -375,6 +377,12 @@ BooDocument BooDocument::open(const std::filesystem::path& path) {
 
 const BooMetadata& BooDocument::metadata() const noexcept {
   return metadata_;
+}
+
+BookStatus BooDocument::status() const noexcept { return status_; }
+
+const std::string& BooDocument::status_reason() const noexcept {
+  return status_reason_;
 }
 
 const BooPage0Header& BooDocument::file_header() const noexcept {

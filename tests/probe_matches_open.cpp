@@ -41,6 +41,13 @@ int main() {
   require(probed.copyright == opened.copyright,
           "probed copyright differs from open()");
 
+  require(summary.status == document.status(),
+          "probed status differs from open()");
+  require(summary.status_reason == document.status_reason(),
+          "probed status reason differs from open()");
+  require(document.status() == geist::BookStatus::good,
+          "the complete fixture is not reported as good");
+
   require(summary.metadata.file_size == document.metadata().file_size,
           "probed file size differs from open()");
   require(summary.metadata.page_count == document.metadata().page_count,

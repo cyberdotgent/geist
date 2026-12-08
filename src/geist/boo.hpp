@@ -9,6 +9,7 @@
 #include "geist/page.hpp"
 #include "geist/properties.hpp"
 #include "geist/resource.hpp"
+#include "geist/status.hpp"
 #include "geist/toc.hpp"
 #include "geist/trace.hpp"
 #include "geist/util.hpp"
