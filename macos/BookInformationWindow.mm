@@ -105,6 +105,12 @@
   }
   [self addSection:@"Publication" rows:publication toStack:body];
 
+  // How far the book as a whole can be trusted, with libgeist's reason.
+  NSString *status = information[@"status"] ?: @"Good";
+  NSString *reason = information[@"statusReason"];
+  if (reason.length) status = [NSString stringWithFormat:@"%@: %@", status, reason];
+  [self addSection:@"Status" rows:@[@[@"Book status", status]] toStack:body];
+
   NSNumberFormatter *numbers = [NSNumberFormatter new];
   numbers.numberStyle = NSNumberFormatterDecimalStyle;
   NSMutableArray<NSArray<NSString *> *> *contents = [NSMutableArray array];

@@ -279,6 +279,9 @@ INT_PTR CALLBACK information_proc(HWND dialog, UINT message, WPARAM wparam, LPAR
     for (const auto& field : fields)
       if (!field.second->empty()) publication.push_back({field.first, widen(*field.second)});
     section(L"Publication", publication);
+    std::wstring status = widen(info.status);
+    if (!info.status_reason.empty()) status += L": " + widen(info.status_reason);
+    section(L"Status", {{L"Book status", status}});
     section(L"Contents", {{L"Topics", grouped(info.topic_count)},
                           {L"Stored objects", grouped(info.resource_count)},
                           {L"Pages", grouped(info.page_count)}});

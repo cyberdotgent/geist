@@ -135,6 +135,12 @@ struct Destination { std::string topic, fragment, resource; };
       for (const auto &author : book.authors) [authors addObject:stringOf(author)];
       info[@"authors"] = [authors componentsJoinedByString:@", "];
     }
+    switch (_document->status()) {
+    case geist::BookStatus::good: info[@"status"] = @"Good"; break;
+    case geist::BookStatus::degraded: info[@"status"] = @"Degraded"; break;
+    case geist::BookStatus::bad: info[@"status"] = @"Bad"; break;
+    }
+    append(@"statusReason", _document->status_reason());
     info[@"topicCount"] = @(_contents.count);
     info[@"resourceCount"] = @(_document->resources().size());
     info[@"fileURL"] = url;

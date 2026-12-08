@@ -230,6 +230,12 @@ bool BookSource::open(const std::filesystem::path& path, std::string& error) {
     if (!info.authors.empty()) info.authors += ", ";
     info.authors += author;
   }
+  switch (opened->status()) {
+  case geist::BookStatus::good: info.status = "Good"; break;
+  case geist::BookStatus::degraded: info.status = "Degraded"; break;
+  case geist::BookStatus::bad: info.status = "Bad"; break;
+  }
+  info.status_reason = opened->status_reason();
   info.topic_count = contents_.size();
   info.resource_count = opened->resources().size();
   info.file_size = opened->metadata().file_size;

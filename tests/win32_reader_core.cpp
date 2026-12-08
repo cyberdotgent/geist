@@ -46,6 +46,8 @@ void packet_book() {
   assert(!source.contents().empty());
   assert(source.information().topic_count == source.contents().size());
   assert(source.information().file_size > 0);
+  assert(source.information().status == "Good");
+  assert(source.information().status_reason.empty());
   source.set_stylesheet(".marker-css{}");
   const auto& first = source.contents().front();
   const auto page = source.serve(source.topic_url(first.id));

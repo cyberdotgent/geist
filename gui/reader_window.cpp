@@ -360,6 +360,17 @@ void ReaderWindow::show_book_information() {
   };
 
   section(tr("Book"));
+  {
+    // How far the book as a whole can be trusted, with libgeist's reason.
+    const auto status = document_->status();
+    QString value = status == geist::BookStatus::good       ? tr("Good")
+                    : status == geist::BookStatus::degraded ? tr("Degraded")
+                                                            : tr("Bad");
+    if (!document_->status_reason().empty()) {
+      value += QStringLiteral(": ") + text_of(document_->status_reason());
+    }
+    row(tr("Status"), value);
+  }
   row(tr("Title"), text_of(book.title));
   row(tr("Short title"), text_of(book.short_title));
   row(tr("Document number"), text_of(book.document_number));

@@ -36,6 +36,9 @@ struct ContentsRow {
 struct BookInformation {
   std::string title, short_title, document_number, language, version,
       build_version, date, security, copyright, authors;
+  // How far the book can be trusted: "Good", "Degraded" or "Bad", and
+  // libgeist's reason, empty for a good book.
+  std::string status, status_reason;
   std::size_t topic_count = 0;
   std::size_t resource_count = 0;
   std::uint64_t file_size = 0;
