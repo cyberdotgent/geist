@@ -6,6 +6,8 @@
 
 #include <cstdint>
 #include <iostream>
+#include <stdexcept>
+#include <string>
 #include <vector>
 
 namespace {
@@ -15,9 +17,82 @@ void require(bool condition, const char *message) {
     geist_test::record_failure();
   }
 }
+
+// A directory page as the BUILD writes it: version text at 0x10, the last
+// logical page at 0x16. The rest of the page stays zero.
+void write_directory(std::vector<std::uint8_t> &bytes, std::size_t page,
+                     std::uint16_t last_logical_page) {
+  const auto base = page * geist::boo_page_size;
+  bytes[base + 0x10] = 0x40;
+  bytes[base + 0x11] = 0xf1;
+  bytes[base + 0x12] = 0x4b;
+  bytes[base + 0x13] = 0xf2;
+  bytes[base + 0x14] = 0xdc;
+  bytes[base + 0x15] = 0xf0;
+  bytes[base + 0x16] = static_cast<std::uint8_t>(last_logical_page >> 8);
+  bytes[base + 0x17] = static_cast<std::uint8_t>(last_logical_page);
+}
+
+bool prologue_is_refused(const std::vector<std::uint8_t> &bytes) {
+  try {
+    (void)geist::detail::read_container_prologue(bytes, "synthetic.boo");
+  } catch (const std::runtime_error &) {
+    return true;
+  }
+  return false;
+}
+
+void headerless_books() {
+  // Some books have no file-header page: the directory is page 0, and the
+  // word a header would carry at 0x0000 is the directory's own zero prefix.
+  {
+    std::vector<std::uint8_t> bytes(3 * geist::boo_page_size);
+    write_directory(bytes, 0, 3);
+    bytes[0x0c] = 0x40; // A copyright field would start here; it must not
+    bytes[0x0d] = 0xc3; // be decoded from the directory's own fields.
+    const auto parsed =
+        geist::detail::read_container_prologue(bytes, "headerless.boo");
+    require(parsed.directory.page_number == 0,
+            "a headerless book's directory was not taken from page 0");
+    require(!parsed.file_header.present,
+            "a headerless book reported a file header");
+    require(parsed.file_header.copyright_text.empty(),
+            "directory bytes were decoded as header copyright text");
+    require(!parsed.file_header.unknown_0102.has_value(),
+            "directory bytes were read as the header's 0x0102 stamp");
+    require(parsed.directory.version_text == " 1.2",
+            "a headerless book's directory fields were not read");
+    require(parsed.directory.last_page_number == 3,
+            "a headerless book's last logical page was not read");
+  }
+  {
+    // The ordinary layout still reports its header as present.
+    std::vector<std::uint8_t> bytes(3 * geist::boo_page_size);
+    bytes[1] = 1;
+    write_directory(bytes, 1, 2);
+    const auto parsed =
+        geist::detail::read_container_prologue(bytes, "header.boo");
+    require(parsed.file_header.present, "a file header was not reported");
+    require(parsed.directory.page_number == 1, "directory page changed");
+  }
+  // An interrupted copy is still refused: page 0 is all zero, so it is
+  // neither a header nor a directory.
+  require(prologue_is_refused(
+              std::vector<std::uint8_t>(3 * geist::boo_page_size)),
+          "an all-zero page 0 was accepted");
+  {
+    // A page-0 directory whose last page lies past the end of the file is
+    // not a directory this file can hold.
+    std::vector<std::uint8_t> bytes(3 * geist::boo_page_size);
+    write_directory(bytes, 0, 4);
+    require(prologue_is_refused(bytes),
+            "a page-0 directory reaching past the file was accepted");
+  }
+}
 } // namespace
 
 int main() {
+  headerless_books();
   // These are directory-field tests, not examples of working older/newer
   // books. In particular, no version-1.3 dictionary is constructed here.
   for (const unsigned page : {1u, 2u}) {

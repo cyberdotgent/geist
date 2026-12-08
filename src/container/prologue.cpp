@@ -15,6 +15,28 @@
 
 namespace geist::detail {
 
+namespace {
+
+// Whether `page` is shaped like a directory page: the EBCDIC version text
+// " 1.n" at 0x10, and a last logical page that ends inside the file. An
+// unwritten page fails the first test, so this never mistakes an interrupted
+// copy for a book.
+bool page_holds_directory(const std::vector<std::uint8_t>& bytes,
+                          std::uint32_t page,
+                          std::uint32_t page_count) {
+  const std::size_t base = static_cast<std::size_t>(page) * boo_page_size;
+  if (bytes[base + 0x10] != 0x40 || bytes[base + 0x11] != 0xF1 ||
+      bytes[base + 0x12] != 0x4B || bytes[base + 0x13] < 0xF0 ||
+      bytes[base + 0x13] > 0xF9) {
+    return false;
+  }
+  const auto last_logical_page = read_be16(bytes, base + 0x16);
+  return last_logical_page != 0 &&
+         static_cast<std::uint64_t>(page) + last_logical_page <= page_count;
+}
+
+} // namespace
+
 ContainerPrologue read_container_prologue(
     const std::vector<std::uint8_t>& bytes,
     const std::filesystem::path& path) {
@@ -35,37 +57,41 @@ ContainerPrologue read_container_prologue(
       static_cast<std::uint32_t>(bytes.size() / boo_page_size);
 
   result.file_header.directory_page_number = read_be16(bytes, 0);
-  result.file_header.unknown_0002 = read_be16(bytes, 2);
-  result.file_header.unknown_0004 = read_be32(bytes, 4);
-  result.file_header.copyright_text =
-      trim_right_spaces(EbcdicCodec::cp037().decode_ascii(
-          bytes,
-          0x000C,
-          128,
-          "unexpected end of BOO file while reading text"));
-  if (bytes.size() >= 0x0106) {
-    result.file_header.unknown_0102 =
-        std::array<std::uint8_t, 4>{bytes[0x0102],
-                                    bytes[0x0103],
-                                    bytes[0x0104],
-                                    bytes[0x0105]};
+  if (result.file_header.directory_page_number == 0) {
+    // Page 0 is the file header, so it can never also name itself as the
+    // directory page. A zero here means one of two things. Some books were
+    // built without a header page at all: page 0 *is* the directory, and the
+    // zero is the first word of its zero prefix. Otherwise the header was
+    // never written -- an interrupted copy leaves the file at full length with
+    // the pages that carry the structure still empty.
+    if (!page_holds_directory(bytes, 0, result.metadata.page_count)) {
+      throw std::runtime_error(
+          "BOO file header is empty: it names page 0, the header itself, as "
+          "the directory page, and page 0 is not a directory either. The "
+          "file is not a complete BOO container -- an interrupted copy "
+          "leaves it at full length with its structure pages unwritten: " +
+          path.string());
+    }
+    result.file_header.present = false;
+  } else {
+    result.file_header.unknown_0002 = read_be16(bytes, 2);
+    result.file_header.unknown_0004 = read_be32(bytes, 4);
+    result.file_header.copyright_text =
+        trim_right_spaces(EbcdicCodec::cp037().decode_ascii(
+            bytes,
+            0x000C,
+            128,
+            "unexpected end of BOO file while reading text"));
+    if (bytes.size() >= 0x0106) {
+      result.file_header.unknown_0102 =
+          std::array<std::uint8_t, 4>{bytes[0x0102],
+                                      bytes[0x0103],
+                                      bytes[0x0104],
+                                      bytes[0x0105]};
+    }
   }
 
   const auto directory_page = result.file_header.directory_page_number;
-  // Page 0 is the file header, so it can never also be the directory page.
-  // A file that says it is has no usable header at all -- the field is zero
-  // because the bytes were never written. That is what an interrupted copy
-  // looks like: the file is its full length, and the pages that carry the
-  // structure are still empty. Saying so beats reporting the invariant this
-  // trips somewhere further in.
-  if (directory_page == 0) {
-    throw std::runtime_error(
-        "BOO file header is empty: it names page 0, the header itself, as "
-        "the directory page. The file is not a complete BOO container -- an "
-        "interrupted copy leaves it at full length with its structure "
-        "pages unwritten: " +
-        path.string());
-  }
   if (directory_page >= result.metadata.page_count) {
     throw std::runtime_error("BOO directory page is outside the file");
   }

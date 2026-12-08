@@ -234,6 +234,11 @@ std::vector<ResourceEntry> build_version14_resources(
 std::vector<ResourceEntry> build_resources(
     const std::vector<std::uint8_t>& bytes,
     const BooDirectory& directory) {
+  // The descriptors live in the file header and the payloads between it and
+  // the directory. A book whose directory is page 0 has neither.
+  if (directory.page_number == 0) {
+    return {};
+  }
   const auto count = read_be32(bytes, 4);
   const auto directory_base =
       static_cast<std::size_t>(directory.page_number) * boo_page_size;

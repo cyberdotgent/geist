@@ -21,11 +21,12 @@ namespace geist::detail {
 BooPageRole classify_run(std::uint32_t start_page,
                          std::uint16_t page_class,
                          const BooDirectory& directory) {
-  if (start_page == 0) {
-    return BooPageRole::file_header;
-  }
+  // A book without a file-header page has its directory at page 0.
   if (start_page == directory.page_number) {
     return BooPageRole::directory;
+  }
+  if (start_page == 0) {
+    return BooPageRole::file_header;
   }
   if (start_page == physical_page_for_logical(directory,
                                               directory.dictionary_start_page) &&

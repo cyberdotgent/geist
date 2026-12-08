@@ -31,7 +31,7 @@ int main(int argc, char** argv) {
     std::cout << "Pages: " << metadata.page_count << " x "
               << metadata.page_size << " bytes\n";
     std::cout << "Directory page: " << file_header.directory_page_number
-              << "\n";
+              << (file_header.present ? "" : " (no file header)") << "\n";
     std::cout << "Version: " << directory.version_text << "\n";
     std::cout << "Timestamp: " << directory.date << " " << directory.time
               << "\n";

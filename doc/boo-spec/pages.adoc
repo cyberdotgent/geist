@@ -83,8 +83,8 @@ file has to be visited.
 |===
 |Role |Class word |Named by |Header |Contents
 
-|File header |— |file offset `0` |none |Directory locator, copyright text, resource descriptors. See <<container>>.
-|Directory |— |page-0 word `0x0000` |none |The fixed scalars and the four in-page indexes.
+|File header |— |file offset `0` |none |Directory locator, copyright text, resource descriptors. Absent in some books, whose directory is page 0; see <<container_books_without_a_file_header>>.
+|Directory |— |page-0 word `0x0000`, or page 0 itself |none |The fixed scalars and the four in-page indexes.
 |Dictionary |`0x0100` |directory `0x0028` (start), `0x002e` (count) l|class, used_length |Token base and delta records.
 |Content |`0x0000` |directory `0x003a` (start), `0x0038` (count) l|class, used_length |Topic logical records.
 |Token index |`0x0001` |the page table at directory `0x001a` l|class, used_length |Search index; see below.

@@ -24,6 +24,9 @@ enum class BooPageRole {
 };
 
 struct BooPage0Header {
+  // False for a book with no file-header page, whose directory is page 0.
+  // The text and stamp fields are then empty: page 0 holds directory fields.
+  bool present = true;
   std::uint16_t directory_page_number = 0;
   std::uint16_t unknown_0002 = 0;
   std::uint32_t unknown_0004 = 0;

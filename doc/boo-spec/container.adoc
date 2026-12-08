@@ -46,7 +46,8 @@ the file as a sequence of 4096-byte physical pages.
 [[container_page_0_file_header_and_directory_locator]]
 === Page 0: File Header And Directory Locator
 
-Page 0 is not the main directory. The first two bytes are a big-endian physical
+Page 0 is not the main directory, except in a book that has no file header;
+see <<container_books_without_a_file_header>>. The first two bytes are a big-endian physical
 page number for the directory/header page. Multiply it by 4096 to get the byte
 offset of the directory. In both primary fixtures the directory page number is
 `0x0001`, so the directory begins at file offset `0x1000`.
@@ -96,6 +97,55 @@ copyright text. Settling it needs either two builds of the same book, or a
 build whose input differs in one known respect; the corpus has neither. A
 reader must not depend on this field, and must not treat it as text — decoding
 the copyright string past `0x0101` yields garbage in 32 of 35 fixtures.
+
+[[container_books_without_a_file_header]]
+==== Books Without A File Header
+
+Some books have no file-header page at all: page 0 is the directory page, and
+every logical page number counts from it, exactly as it does from a directory
+at any other physical page. Five such books were examined; the directory date
+at `0x0044` is shown as stored:
+
+[cols="<16,>12,>8,<18,<14",options="header"]
+|===
+|File |Size |Pages |Directory `0x0016` |Directory `0x0044`
+
+|`SC23-7739-00.boo` |200,704 |49 |`00 31` = 49 |`11/16/07`
+|`SC23-7740-00.boo` |524,288 |128 |`00 80` = 128 |`11/16/07`
+|`SC23-7741-00.boo` |245,760 |60 |`00 3c` = 60 |`11/16/07`
+|`SH19-5000-00.boo` |1,085,440 |265 |`01 09` = 265 |`04/10/96`
+|`SH21-0520-03.boo` |331,776 |81 |`00 51` = 81 |`11/16/07`
+|===
+
+The first sixteen bytes of each file are the directory's own 16-byte prefix --
+zero except for the picture-directory layout version at `0x0009..0x000a`
+(`00 00` in four of them, `01 03` in `SH19-5000-00.boo`) -- and offset `0x0010`
+holds the directory version text `40 f1 4b f2` (`" 1.2"`). The last logical
+page at `0x0016` equals the page count, so the last logical page is the last
+page of the file, as it is in a book with a header.
+
+The word at file offset `0x0000` is therefore `0x0000` both in these books and
+in an interrupted copy, where the file has its full length but its structure
+pages were never written. A reader separates the two by testing page 0 itself:
+if its bytes `0x0010..0x0012` are `40 f1 4b`, `0x0013` is an EBCDIC digit, and
+the last logical page at `0x0016` is non-zero and no greater than the file's
+page count, page 0 is the directory. Otherwise the file is incomplete.
+
+A headerless book has no copyright text, no book stamp at `0x0102`, and no
+resource-descriptor area: the page-0 bytes those fields would occupy are
+directory fields, and the picture count a header carries at `0x0004` would
+read the directory's zero prefix. Nor do these books have a resource region:
+every page is the directory, a dictionary or content page, a one-page
+continuation of a chained directory index, or a token-index page. Their topics
+do reference pictures (`SC23-7740-00.boo` references at least `PICTURE 1`
+through `PICTURE 16`) but the picture data is not in the file.
+
+Two explanations fit these bytes, and they cannot be told apart from them. The
+books may have been built this way, with their pictures held outside the file.
+Or these may be copies that lost every page before the directory -- the header
+and the resource region that follows it. Logical page numbers count from the
+directory, so that loss would leave a self-consistent book. Settling the
+question needs a second copy of one of these books that still has its header.
 
 [[container_directory_page]]
 === Directory Page
