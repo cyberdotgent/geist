@@ -6,6 +6,10 @@ geist (0.4.2) unstable; urgency=medium
     a freshly extracted topic is no longer extracted a second time to
     verify it. Topic 1.0 of SA22-7807-08 renders in 6.3 s instead of
     37.7 s, and the whole book in 10.3 s instead of 43 s.
+  * Stop keeping each rendered topic's decoded source in memory; the
+    rendered Document IR and Markdown stay cached. A long-running consumer
+    such as mod_geist holds 111 MB instead of 764 MB for SA22-7807-08
+    once every topic has been rendered.
 
  -- Yvan Janssens <yvanj@cyber.gent>  Wed, 09 Dec 2026 12:56:44 +0000
 
