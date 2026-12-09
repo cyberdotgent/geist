@@ -369,9 +369,11 @@ std::optional<DocumentIR> try_lower_topic_to_document_ir(
     }
     if (trace != nullptr)
       trace->family = "prose";
-    if (!verify_prose_topic_ir(sources, layout, ownership, header_title,
-                               book_topic_catalog, *prose, &error,
-                               resource_ids)) {
+    // `prose` was extracted from these same arguments just above, so the
+    // canonical re-extraction would only repeat that work; the structural
+    // checks against the source still run.
+    if (!verify_extracted_prose_topic_ir(sources, layout, ownership, *prose,
+                                         &error, resource_ids)) {
       reject(typed_rejection, "prose semantics rejected: " + error);
       return std::nullopt;
     }

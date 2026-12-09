@@ -207,10 +207,9 @@ std::optional<ProseTopicIR> extract_prose_topic_ir(
   return topic;
 }
 
-bool verify_prose_topic_ir(
+bool verify_extracted_prose_topic_ir(
     const std::vector<DecodedLogicalRecordSource>& records,
     const LayoutIR& layout, const VerifiedOwnershipIR& verified_ownership,
-    const std::string& title, const BookTopicCatalogIR* book_topic_catalog,
     const ProseTopicIR& topic, std::string* error,
     const std::set<std::string>* resource_ids) {
   const OwnershipIR& ownership = verified_ownership;
@@ -548,6 +547,19 @@ bool verify_prose_topic_ir(
                               entry.token.token_index))
       return fail(error, "inline claims do not cover the decoded word");
   }
+  if (error != nullptr) error->clear();
+  return true;
+}
+
+bool verify_prose_topic_ir(
+    const std::vector<DecodedLogicalRecordSource>& records,
+    const LayoutIR& layout, const VerifiedOwnershipIR& verified_ownership,
+    const std::string& title, const BookTopicCatalogIR* book_topic_catalog,
+    const ProseTopicIR& topic, std::string* error,
+    const std::set<std::string>* resource_ids) {
+  if (!verify_extracted_prose_topic_ir(records, layout, verified_ownership,
+                                       topic, error, resource_ids))
+    return false;
   const auto canonical =
       extract_prose_topic_ir(records, layout, verified_ownership, title,
                              book_topic_catalog, error, resource_ids);

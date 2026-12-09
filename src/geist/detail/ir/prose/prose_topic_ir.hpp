@@ -409,10 +409,23 @@ std::optional<ProseTopicIR> extract_prose_topic_ir(
     const std::string& title, const BookTopicCatalogIR* book_topic_catalog,
     std::string* error = nullptr,
     const std::set<std::string>* resource_ids = nullptr);
+// Checks `topic` against its source: ledger coverage and dispositions, span
+// ownership, the table and figure blocks, and the inline claims.  The full
+// form then extracts the topic again and requires the same IR, which proves
+// that a topic built or edited elsewhere is the canonical one.
 bool verify_prose_topic_ir(
     const std::vector<DecodedLogicalRecordSource>& records,
     const LayoutIR& layout, const VerifiedOwnershipIR& ownership,
     const std::string& title, const BookTopicCatalogIR* book_topic_catalog,
+    const ProseTopicIR& topic, std::string* error = nullptr,
+    const std::set<std::string>* resource_ids = nullptr);
+// The same checks without the second extraction, for a caller that holds
+// the result of `extract_prose_topic_ir` on these very arguments: there the
+// comparison could only repeat the extraction, at the cost of doing all of
+// it twice.
+bool verify_extracted_prose_topic_ir(
+    const std::vector<DecodedLogicalRecordSource>& records,
+    const LayoutIR& layout, const VerifiedOwnershipIR& ownership,
     const ProseTopicIR& topic, std::string* error = nullptr,
     const std::set<std::string>* resource_ids = nullptr);
 std::string format_prose_topic_ir(const ProseTopicIR& topic);
