@@ -84,29 +84,16 @@ struct LazyTopicState {
   std::uint32_t level = 0;
   std::uint32_t style = 0;
 
-  // The topic's records and their positioned source decode, loaded together
-  // so there is one slot rather than two flags to publish.
-  struct LoadedTopic {
-    std::vector<std::string> raw_records;
-    std::vector<DecodedLogicalRecordSource> fixed_layout_sources;
-  };
-  CacheSlot<LoadedTopic> loaded;
-
-  // Every topic is offered the same positioned source decode once; typed
-  // lowering and the compatibility renderer share this single cache. It is
-  // filled once and published atomically (geist/detail/atomic_cache.hpp), so
-  // two threads rendering the same topic at the same time each see a complete
-  // decode and one of the two is discarded.
-  const LoadedTopic& load_sources() {
-    return *publish_once(loaded, [this]() -> std::shared_ptr<const LoadedTopic> {
-      auto value = std::make_shared<LoadedTopic>();
-      value->raw_records.assign(
-          context->decoded_records.begin() + topic.start_logical_record - 1,
-          context->decoded_records.begin() + topic.end_logical_record - 1);
-      value->fixed_layout_sources = decode_logical_record_sources(
-          *context, topic.start_logical_record, topic.end_logical_record);
-      return value;
-    });
+  // The topic's positioned source decode. It is the lowering's input only:
+  // the lowering runs once per entry (`TocEntry::lowered()` publishes its
+  // outcome), and every later page, Markdown or link-target request is
+  // answered from that cached outcome. Keeping the decode as well would hold
+  // several hundred bytes per source token for the life of the document
+  // without ever being read again, so it is built here and dropped with the
+  // lowering's other working state.
+  std::vector<DecodedLogicalRecordSource> decode_sources() const {
+    return decode_logical_record_sources(*context, topic.start_logical_record,
+                                         topic.end_logical_record);
   }
 };
 
@@ -137,14 +124,14 @@ TopicLoaderBundle make_topic_loaders(
   // are what a declined topic tells the consumer about itself, and they
   // are the same strings `bootrace --coverage` reports.
   loaders.document = [state]() -> std::shared_ptr<const TopicLoweringOutcomeIR> {
-    const auto& loaded = state->load_sources();
+    const auto fixed_layout_sources = state->decode_sources();
     auto outcome = std::make_shared<TopicLoweringOutcomeIR>();
     auto typed = try_lower_topic_to_document_ir(
-        state->identity, loaded.fixed_layout_sources,
+        state->identity, fixed_layout_sources,
         state->topic_catalog.get(), &outcome->rejection, &outcome->trace,
         state->resource_ids.get(), state->contents_grammar.get());
     outcome->typed_claimed = typed.has_value();
-    outcome->source_decoded = !loaded.fixed_layout_sources.empty();
+    outcome->source_decoded = !fixed_layout_sources.empty();
     // A generated navigation topic types every display line it holds or
     // declines, so an index it lowers to a heading alone is proven to draw
     // nothing else; the source rows of its framing controls are not a body.
@@ -156,7 +143,7 @@ TopicLoaderBundle make_topic_loaders(
       return outcome;
     }
     auto source_rows = lower_source_rows_to_document_ir(
-        state->identity, loaded.fixed_layout_sources);
+        state->identity, fixed_layout_sources);
     outcome->source_decoded = source_rows.source_decoded;
     outcome->source_rows_have_body = source_rows.has_body;
     if (!typed || source_rows.has_body) {
