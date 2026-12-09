@@ -5,6 +5,8 @@
 
 #include <algorithm>
 #include <cctype>
+#include <map>
+#include <utility>
 
 namespace geist::detail {
 namespace {
@@ -135,17 +137,19 @@ std::optional<std::pair<std::size_t, std::size_t>> header_columns(
                    sorted[group_starts[1]].offset};
 }
 
-} // namespace
-
-
-std::optional<ImplicitGrid> extract_implicit_grid(
-    const std::vector<DecodedLogicalRecordSource>& records,
+std::optional<std::pair<std::size_t, std::size_t>> usable_columns(
     const std::vector<ImplicitGridHeaderSpan>& header_spans) {
   const auto columns = header_columns(header_spans);
   if (!columns || columns->first == 0 || columns->second <= columns->first) {
     return std::nullopt;
   }
+  return columns;
+}
 
+// The row-control signature the topic repeats, if any.  It depends on the
+// records alone, never on the header geometry.
+std::optional<Signature> topic_signature(
+    const std::vector<DecodedLogicalRecordSource>& records) {
   std::size_t a_count = 0;
   std::size_t b_count = 0;
   for (std::size_t record_index = 0; record_index < records.size();
@@ -156,17 +160,22 @@ std::optional<ImplicitGrid> extract_implicit_grid(
       b_count += signature_b(record, token);
     }
   }
-  const auto mode = a_count >= 4 ? std::optional{Signature::a}
-                                 : b_count >= 6
-                                       ? std::optional{Signature::b}
-                                       : std::nullopt;
+  return a_count >= 4 ? std::optional{Signature::a}
+                      : b_count >= 6 ? std::optional{Signature::b}
+                                     : std::nullopt;
+}
+
+std::optional<ImplicitGrid> build_implicit_grid(
+    const std::vector<DecodedLogicalRecordSource>& records,
+    const std::optional<Signature>& mode,
+    std::pair<std::size_t, std::size_t> columns) {
   if (!mode) {
     return std::nullopt;
   }
 
   ImplicitGrid grid;
-  grid.key_origin = columns->first;
-  grid.value_origin = columns->second;
+  grid.key_origin = columns.first;
+  grid.value_origin = columns.second;
   for (std::size_t record_index = 0; record_index < records.size();
        ++record_index) {
     const auto& record = records[record_index];
@@ -273,6 +282,48 @@ std::optional<ImplicitGrid> extract_implicit_grid(
     return std::nullopt;
   }
   return grid;
+}
+
+} // namespace
+
+std::optional<ImplicitGrid> extract_implicit_grid(
+    const std::vector<DecodedLogicalRecordSource>& records,
+    const std::vector<ImplicitGridHeaderSpan>& header_spans) {
+  const auto columns = usable_columns(header_spans);
+  if (!columns) {
+    return std::nullopt;
+  }
+  return build_implicit_grid(records, topic_signature(records), *columns);
+}
+
+ImplicitGridScanner::ImplicitGridScanner(
+    const std::vector<DecodedLogicalRecordSource>& records)
+    : records_(&records) {}
+
+bool ImplicitGridScanner::matches(
+    const std::vector<ImplicitGridHeaderSpan>& header_spans) {
+  const auto columns = usable_columns(header_spans);
+  if (!columns) {
+    return false;
+  }
+  if (!signature_scanned_) {
+    const auto mode = topic_signature(*records_);
+    signature_ = mode ? static_cast<int>(*mode) : -1;
+    signature_scanned_ = true;
+  }
+  if (signature_ < 0) {
+    return false;
+  }
+  const auto known = verdicts_.find(*columns);
+  if (known != verdicts_.end()) {
+    return known->second;
+  }
+  const auto verdict =
+      build_implicit_grid(*records_, static_cast<Signature>(signature_),
+                          *columns)
+          .has_value();
+  verdicts_.emplace(*columns, verdict);
+  return verdict;
 }
 
 

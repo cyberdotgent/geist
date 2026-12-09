@@ -90,4 +90,33 @@ int main() {
                {synthetic}, {{3, 3}, {7, 4}, {12, 5}}),
           "single-group CFONT heading activated an implicit grid");
 
+  // The scanner agrees with the extractor on every candidate, including a
+  // repeated one answered from its remembered verdict.
+  const std::vector<std::vector<geist::detail::ImplicitGridHeaderSpan>>
+      candidates{{{3, 3}, {7, 4}, {18, 5}},
+                 {{3, 3}, {7, 4}, {12, 5}},
+                 {{3, 3}, {18, 5}},
+                 {{3, 3}, {7, 4}, {18, 5}},
+                 {{18, 5}, {3, 3}, {7, 4}}};
+  const std::vector<geist::detail::DecodedLogicalRecordSource> records{
+      synthetic};
+  geist::detail::ImplicitGridScanner scanner(records);
+  for (const auto& header : candidates)
+    require(scanner.matches(header) ==
+                geist::detail::extract_implicit_grid(records, header)
+                    .has_value(),
+            "implicit grid scanner disagrees with the extractor");
+
+  // A topic without repeated row controls never activates, whatever the
+  // header geometry.
+  auto plain = synthetic;
+  for (auto& token : plain.encoded_tokens) token.value = 0x40;
+  const std::vector<geist::detail::DecodedLogicalRecordSource> plain_records{
+      plain};
+  geist::detail::ImplicitGridScanner plain_scanner(plain_records);
+  require(!plain_scanner.matches({{3, 3}, {7, 4}, {18, 5}}) &&
+              !geist::detail::extract_implicit_grid(plain_records,
+                                                    {{3, 3}, {7, 4}, {18, 5}}),
+          "a topic without row controls activated an implicit grid");
+
 }

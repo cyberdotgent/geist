@@ -3053,12 +3053,13 @@ bool build_lines(const std::vector<DecodedLogicalRecordSource>& records,
   // their native columns instead, as one verbatim region from the header
   // row to the end of the topic, which the grid owns.  A grid whose rows the
   // region cannot prove declines the topic, as it always has.
+  ImplicitGridScanner grids(records);
   for (const auto& item : items) {
     if (item.kind != ItemKind::font || item.spans.size() < 2) continue;
     std::vector<ImplicitGridHeaderSpan> header;
     for (const auto& span : item.spans)
       header.push_back({span.column, span.length});
-    if (!extract_implicit_grid(records, header)) continue;
+    if (!grids.matches(header)) continue;
     std::size_t header_record = records.size();
     for (std::size_t index = 0; index < records.size(); ++index)
       if (records[index].logical_record == item.source.logical_record)
