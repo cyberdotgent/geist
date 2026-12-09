@@ -388,7 +388,7 @@ libgeist they are running against:
 
 ```
 $ booinfo --version
-booinfo/0.4.1 (v0.4.1) libgeist/0.4.1 (v0.4.1)
+booinfo/0.4.2 (v0.4.2) libgeist/0.4.2 (v0.4.2)
 ```
 
 The library's half is asked for at run time, so a tool running against a

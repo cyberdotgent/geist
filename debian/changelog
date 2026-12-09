@@ -1,3 +1,14 @@
+geist (0.4.2) unstable; urgency=medium
+
+  * Render large prose topics much faster. Trying a preformatted block no
+    longer copies the topic's whole token ledger, the implicit-grid row
+    signature is scanned once per topic instead of once per heading, and
+    a freshly extracted topic is no longer extracted a second time to
+    verify it. Topic 1.0 of SA22-7807-08 renders in 6.3 s instead of
+    37.7 s, and the whole book in 10.3 s instead of 43 s.
+
+ -- Yvan Janssens <yvanj@cyber.gent>  Wed, 09 Dec 2026 12:56:44 +0000
+
 geist (0.4.1) unstable; urgency=medium
 
   * Open books built without a file-header page, whose directory is page 0,
