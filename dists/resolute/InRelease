@@ -1,0 +1,59 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64
+Codename: resolute
+Components: stable unstable
+Date: Thu, 10 Dec 2026 14:12:31 +0000
+Description: IBM BookManager BOO tools
+Label: Geist
+Origin: Geist
+Suite: resolute
+MD5Sum:
+ 9ca151914cd1348a8a89eb93e25acbb1             3366 Release
+ 2f8d624a288da4478dae2f25c5b02dfd            51195 stable/binary-amd64/Packages
+ 68cb66d4c1f843a561bad0d8a0fbba32            10130 stable/binary-amd64/Packages.gz
+ 925752e26cefedcafb31ad5a7fa0c5ce               83 stable/binary-amd64/Release
+ 8010f13f4ce79c0a9b2660437abe7e34            30370 unstable/binary-amd64/Packages
+ 530b099fd2fa47fae98c6f184c60bafb             6383 unstable/binary-amd64/Packages.gz
+ a5055633fa7575022f1881572ef21a2a               85 unstable/binary-amd64/Release
+SHA1:
+ 7ba07ba31bcab4b8cdde033ac8c5bf52d405a775             3366 Release
+ d6cbdf5306d265b6b1b75f97609c98b2c0b54837            51195 stable/binary-amd64/Packages
+ a6355044ed9f67039f2cad34fd93f98ed2393991            10130 stable/binary-amd64/Packages.gz
+ 54e95fa1c100fbe9a50bb3d353f797e5ba7b5e1a               83 stable/binary-amd64/Release
+ d7b692a4fe93ad5b79df02694cd6dee6af980c5e            30370 unstable/binary-amd64/Packages
+ cf7525b7a3f3fcc93258c669eab4a7e9b52047af             6383 unstable/binary-amd64/Packages.gz
+ 1ee39314ddf34611a81b371ed2a510224b8ac54a               85 unstable/binary-amd64/Release
+SHA256:
+ 6172482ffad6be06a4d61624ab70f3f2b7cdd48ca32cd3bb31c90ba0a53dbedb             3366 Release
+ 90b55406947c50c77478fedeca0faaa930821ca65a6061604d0860f092d9ebc4            51195 stable/binary-amd64/Packages
+ cd6ef1e1c79f1fe70e317548ed30356d7e93fb70d511bf6bfb2ad1f7688bd5e9            10130 stable/binary-amd64/Packages.gz
+ 6a6d9df323f2248048fec09d6c9dbfd8c10d2978d0ad0856a55edcc85679ebac               83 stable/binary-amd64/Release
+ ecb764697bbfd076c04ec7c91df7b1d774e7e3191cfa6586de3dbf0e7487fd70            30370 unstable/binary-amd64/Packages
+ bf23ac506240832ce062bb2d013e36f334565feceda7fd20607762d69573034b             6383 unstable/binary-amd64/Packages.gz
+ bfba68d199203f2581d6a7aa874fa2bc16d71e6b4d5580f8435f70223332b139               85 unstable/binary-amd64/Release
+SHA512:
+ f8460bdf73fc7a2534556f0796aa3593cd498419a59fcfec5fbefe7a018dde708a2aa9ceefe32212611b8a72c58fffeea04b62a47edb9ee9d445549118fe0df9             3366 Release
+ 867a78595793e6e24e40cfb8934c7f9ba9e41da3ec3294bcd445e8329e5e1d2b58ca71d5a35cbda7b9cb08a197e05f496affe8f4e8cdd95d31337349a8cd5a20            51195 stable/binary-amd64/Packages
+ 6b5aa941d41a81b129e3b90925808eb75d0664bd707539cbad8a44a5f58a09bcf3941d1b5cc67f777e85f4e12f892afd6a2401b26367bb14d9ab47b4d8fd9d1e            10130 stable/binary-amd64/Packages.gz
+ be2c16f49947e376a66029989c7c4c066fbb6acb1b96f96acaddb9d1f8a218b5aaf8163ec070028ff3495a0d4f6376dbccdc0dc36f0d141bcb9c9e2affe2ebb7               83 stable/binary-amd64/Release
+ 591bdcb27e7afcf1a1f5c494796355b7c2d17be08bac227c8053626e3453fc4658eb5a5c30747d88314d52af03cd3dc7d68b2be8abbce0eff19f79ea30783f0d            30370 unstable/binary-amd64/Packages
+ 780903f60530e43308e5861519365e4b5378796ead581603cf9edbb50397549707e192b29f913f35f9f61f25410ba491c94f89cc715f52972832df2235707358             6383 unstable/binary-amd64/Packages.gz
+ 44d5c9007bf631e234eaa69d538f00277b1dcb582793f29c726e528a886bd550fa3d3cd506447b371df2d1465134a8df4e6013c12d6c50465045da135da3b585               85 unstable/binary-amd64/Release
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEjX8mVTaD6yQEUrDUHwII5RHybPMFAmsas08ACgkQHwII5RHy
+bPPh7g//UW7NVO/CYp54EemFDmtYnq20hiTiAsfOxXIZsvBY7sxAkbZmGFGrKRbC
+1a6jZdF8qtpZjJeTfroVptlrjstr5ulWWC5/dg+kIm/GUzc/g5bpYecCJZ8rPrC/
+7hTm7FFWG00pCiuQ8D0YErhc86aXtkT7DepIUrufSXNgu1c195IgG2TKxOGZP1//
+Qs527XMkaDOb0ek4ugHhOrQqj9bMRtjTXDFkz7xjiBl+Cbh78tpMDrUhR2baSbyX
+ALu4PzH4vVRzdGiGQFx463CQMH7gWNaf3V+bROgbkUYOnJVaIr2yiWMDl8t3klG2
+BZYxO7dH3qJGR13hrB9/FRIaaYiLhigriKVyqODfNrHKtpYOAiAn6wy/8A9pqXA+
+oDPE1coAOEIBg1l2i6/uoOfeXSPoFGd5qJBHOltFN79NPI4tiLW7SV8bnDt2Z3Pt
+JwDXZcp5r/mXFF+HhhFs12U0NKIKmiN0RAPVuHPAmvsxm85ImMmbH4nit01JpAdj
+sBW4V4M0AmrS6KtOysENX+3q9UIFcYdAaHTFyR4eXjc1HcPbk219l4+x4U3tu4+a
+eRoEVeprl2G4W8MfgmCedamn/nY97EuOuPp1agryG9KmNaJyy+7pD/ed9Z7XJMHg
+hShr2MLbxLC9avHn6THhZPOm9HfPshM0OoDD2Tang5DqRAnMEFA=
+=wsaq
+-----END PGP SIGNATURE-----

@@ -1,0 +1,615 @@
+Package: geist-reader
+Architecture: amd64
+Version: 0.4.0~git20261208165313.6ac8a0f+resolute1
+Priority: optional
+Section: text
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 167
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libgeist0 (>= 0.4.0~git20261208165313.6ac8a0f+resolute1), libqt6core6t64 (>= 6.10.2), libqt6gui6 (>= 6.1.2), libqt6printsupport6 (>= 6.1.2), libqt6webenginecore6 (>= 6.6.0), libqt6webenginecore6-bin (>= 6.6.0), libqt6webenginewidgets6 (>= 6.6.0), libqt6widgets6 (>= 6.3.0), libstdc++6 (>= 13.1)
+Filename: pool/unstable/resolute/geist-reader_0.4.0~git20261208165313.6ac8a0f+resolute1_amd64.deb
+Size: 56494
+MD5sum: dc56840dc1f74aeb7472ba24d747b618
+SHA1: b89321667dbf3d69ef35a565cd3c59896e468df4
+SHA256: 2d40e13474373809fba39d95f73eaae5ea4f00b67051a296db773cf629571017
+SHA512: 2ce28899be514a81e6206fedb7fea303d03be2c27344ef05fdff16c06b9675ba8426c617b26b8a25c4c1262c28194a32a8736e60f6d967d2d308020527c48a13
+Homepage: https://github.com/cyberdotgent/geist
+Description: desktop reader for IBM BookManager BOO books
+ The Geist Hardcopy Reader, a Qt6 desktop reader laid out after IBM's
+ BookManager SoftCopy Reader: a topic tree, a divider and a topic pane, with
+ separate font-size controls for each.
+
+Package: geist-reader
+Architecture: amd64
+Version: 0.4.0~git20261208175414.10ffb29+resolute1
+Priority: optional
+Section: text
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 171
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libgeist0 (>= 0.4.0~git20261208175414.10ffb29+resolute1), libqt6core6t64 (>= 6.10.2), libqt6gui6 (>= 6.1.2), libqt6printsupport6 (>= 6.1.2), libqt6webenginecore6 (>= 6.6.0), libqt6webenginecore6-bin (>= 6.6.0), libqt6webenginewidgets6 (>= 6.6.0), libqt6widgets6 (>= 6.3.0), libstdc++6 (>= 13.1)
+Filename: pool/unstable/resolute/geist-reader_0.4.0~git20261208175414.10ffb29+resolute1_amd64.deb
+Size: 56818
+MD5sum: 52987a72b666af48f0457f80cfed6f92
+SHA1: 29525ec68ba3feb3b05c6bebad31fbb42e4687e0
+SHA256: 43de136fe720e2b59e91ac3dd0ba0e6a00462bfa47965b8b2abe10572d6a3091
+SHA512: 3aaaf7e90a028eb657cc639b38eeec61730c4218616b629f6270f78f9d9ced8481e7d2f257fd8047e941bdf6fa52ae58ba8a93c9abf0343b4bae8631eb37f190
+Homepage: https://github.com/cyberdotgent/geist
+Description: desktop reader for IBM BookManager BOO books
+ The Geist Hardcopy Reader, a Qt6 desktop reader laid out after IBM's
+ BookManager SoftCopy Reader: a topic tree, a divider and a topic pane, with
+ separate font-size controls for each.
+
+Package: geist-reader
+Architecture: amd64
+Version: 0.4.1~git20261208184045.ef4059f+resolute1
+Priority: optional
+Section: text
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 171
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libgeist0 (>= 0.4.1~git20261208184045.ef4059f+resolute1), libqt6core6t64 (>= 6.10.2), libqt6gui6 (>= 6.1.2), libqt6printsupport6 (>= 6.1.2), libqt6webenginecore6 (>= 6.6.0), libqt6webenginecore6-bin (>= 6.6.0), libqt6webenginewidgets6 (>= 6.6.0), libqt6widgets6 (>= 6.3.0), libstdc++6 (>= 13.1)
+Filename: pool/unstable/resolute/geist-reader_0.4.1~git20261208184045.ef4059f+resolute1_amd64.deb
+Size: 57094
+MD5sum: 2a0d96f9cfb7dba1731c761b2f50510d
+SHA1: 41796909acf2498a99a1f444eed667cfe0f5eeba
+SHA256: e929134ce5bd82d426a7720646f226da796a7cdb5a56a31a57044fd0ab4efcf3
+SHA512: 1529c2160f45d99547947477bc87cac5301ca62edb0ca4b5d77ad22c7558d7b6368a9b667cc0b2b37ef119392ce123de5f5661960b72e61a42c932e0ce5f727b
+Homepage: https://github.com/cyberdotgent/geist
+Description: desktop reader for IBM BookManager BOO books
+ The Geist Hardcopy Reader, a Qt6 desktop reader laid out after IBM's
+ BookManager SoftCopy Reader: a topic tree, a divider and a topic pane, with
+ separate font-size controls for each.
+
+Package: geist-reader
+Architecture: amd64
+Version: 0.4.1~git20261208202251.4da547c+resolute1
+Priority: optional
+Section: text
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 171
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libgeist0 (>= 0.4.1~git20261208202251.4da547c+resolute1), libqt6core6t64 (>= 6.10.2), libqt6gui6 (>= 6.1.2), libqt6printsupport6 (>= 6.1.2), libqt6webenginecore6 (>= 6.6.0), libqt6webenginecore6-bin (>= 6.6.0), libqt6webenginewidgets6 (>= 6.6.0), libqt6widgets6 (>= 6.3.0), libstdc++6 (>= 13.1)
+Filename: pool/unstable/resolute/geist-reader_0.4.1~git20261208202251.4da547c+resolute1_amd64.deb
+Size: 57106
+MD5sum: 1df437fb00dde74761717de6c2893f9f
+SHA1: 6a380c8e723679c76350a1d0367ff41074ed3a1c
+SHA256: f5fba0485754183e026d24be4a6f72bc45aa2a1c1d621fa3109d3de59608d0b0
+SHA512: 871037b736019d1bb41ab41ba48ccbeb56b03e3e5f5eaf97fd2edd568e055976e83743b24c4a945572b8a8baadac97de8e0ac6321127744f4559162b05738b2e
+Homepage: https://github.com/cyberdotgent/geist
+Description: desktop reader for IBM BookManager BOO books
+ The Geist Hardcopy Reader, a Qt6 desktop reader laid out after IBM's
+ BookManager SoftCopy Reader: a topic tree, a divider and a topic pane, with
+ separate font-size controls for each.
+
+Package: geist-reader
+Architecture: amd64
+Version: 0.4.2~git20261209132025.dc310a9+resolute1
+Priority: optional
+Section: text
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 171
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libgeist0 (>= 0.4.2~git20261209132025.dc310a9+resolute1), libqt6core6t64 (>= 6.10.2), libqt6gui6 (>= 6.1.2), libqt6printsupport6 (>= 6.1.2), libqt6webenginecore6 (>= 6.6.0), libqt6webenginecore6-bin (>= 6.6.0), libqt6webenginewidgets6 (>= 6.6.0), libqt6widgets6 (>= 6.3.0), libstdc++6 (>= 13.1)
+Filename: pool/unstable/resolute/geist-reader_0.4.2~git20261209132025.dc310a9+resolute1_amd64.deb
+Size: 57396
+MD5sum: a496e13e209708b4c283a2e254525f98
+SHA1: 672ac9b61ceddfb1dc02de111e17055abf37227e
+SHA256: 261455ebe290e6495f858fb72e631c9924c05df29a67caf810919a39b6932f98
+SHA512: a46917ca45e026d5de1ec7155730cbf296c2846fe387645207cfe20ae9f9b28abab7fafaac372bd198428c7fb3796624fb76bec8046e48f7a3a855a6d1421be4
+Homepage: https://github.com/cyberdotgent/geist
+Description: desktop reader for IBM BookManager BOO books
+ The Geist Hardcopy Reader, a Qt6 desktop reader laid out after IBM's
+ BookManager SoftCopy Reader: a topic tree, a divider and a topic pane, with
+ separate font-size controls for each.
+
+Package: geist-tools
+Architecture: amd64
+Version: 0.4.0~git20261208165313.6ac8a0f+resolute1
+Priority: optional
+Section: utils
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 3979
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libgeist0 (>= 0.4.0~git20261208165313.6ac8a0f+resolute1), libgif7 (>= 5.1), libstdc++6 (>= 13.1)
+Filename: pool/unstable/resolute/geist-tools_0.4.0~git20261208165313.6ac8a0f+resolute1_amd64.deb
+Size: 1573812
+MD5sum: 8be530f3522b3eaf779b51ff7613e35f
+SHA1: 609d675d5dd144f532ee04c5346a2d25da2f58c9
+SHA256: 5fdcbc361de8d8cbb737fe7c96d20ea63d9b73c68ec66b7c03074cd66c89f6ca
+SHA512: d51b0ee41ef3426f48796ce3b93426fa86bd755d9489bda8c418b0b446d5f9b34c1f7910039b7a16da8eb9f93ba16bc818223bdb2be3deb05157ced8ceee2cfe
+Homepage: https://github.com/cyberdotgent/geist
+Description: command-line tools for IBM BookManager BOO books
+ Tools for inspecting and converting BOO books:
+ .
+  * booinfo   - book metadata
+  * bootoc    - table of contents
+  * boorsrc   - list and extract stored images
+  * boorender - render a topic to Markdown or HTML
+  * bootrace  - trace rendered output back to the source bytes
+  * boo2git   - export a whole book to a folder tree
+
+Package: geist-tools
+Architecture: amd64
+Version: 0.4.0~git20261208175414.10ffb29+resolute1
+Priority: optional
+Section: utils
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 3979
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libgeist0 (>= 0.4.0~git20261208175414.10ffb29+resolute1), libgif7 (>= 5.1), libstdc++6 (>= 13.1)
+Filename: pool/unstable/resolute/geist-tools_0.4.0~git20261208175414.10ffb29+resolute1_amd64.deb
+Size: 1574022
+MD5sum: e2f0b1ebf09729853126fccb3eb734e4
+SHA1: 9ec62f623397d5853d106bf7d842cc2c1724d653
+SHA256: 598bb48641c22b190fd17988c1b005833297873b7f492acc4c99c663ef20f0fa
+SHA512: ba747b365573c12a2db97d785a992bbf79d8e81b10fe0f221698b0b7928ac23d190ce586d2bb8a64b981969099db17d740a3c1ef21947396d70c20217c3c31b1
+Homepage: https://github.com/cyberdotgent/geist
+Description: command-line tools for IBM BookManager BOO books
+ Tools for inspecting and converting BOO books:
+ .
+  * booinfo   - book metadata
+  * bootoc    - table of contents
+  * boorsrc   - list and extract stored images
+  * boorender - render a topic to Markdown or HTML
+  * bootrace  - trace rendered output back to the source bytes
+  * boo2git   - export a whole book to a folder tree
+
+Package: geist-tools
+Architecture: amd64
+Version: 0.4.1~git20261208184045.ef4059f+resolute1
+Priority: optional
+Section: utils
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 3979
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libgeist0 (>= 0.4.1~git20261208184045.ef4059f+resolute1), libgif7 (>= 5.1), libstdc++6 (>= 13.1)
+Filename: pool/unstable/resolute/geist-tools_0.4.1~git20261208184045.ef4059f+resolute1_amd64.deb
+Size: 1574282
+MD5sum: 7408c0daa7ce193a1e6fee2ea8f2eab8
+SHA1: b7d0adac45a4869f166af1d9bc8772fa85c3464d
+SHA256: 0cc495ba421e282203da67c6e3cc00dde679b39d3b1e867a9c7ab488590f2a15
+SHA512: 2e2060a411f043b7183f4d3678edf8cf1e4bae6f16bcd4d2ae6707e98967357bf9fd5a37d813f61dd8904372d67a16541ffefdec5c18d64f26db152cb056c111
+Homepage: https://github.com/cyberdotgent/geist
+Description: command-line tools for IBM BookManager BOO books
+ Tools for inspecting and converting BOO books:
+ .
+  * booinfo   - book metadata
+  * bootoc    - table of contents
+  * boorsrc   - list and extract stored images
+  * boorender - render a topic to Markdown or HTML
+  * bootrace  - trace rendered output back to the source bytes
+  * boo2git   - export a whole book to a folder tree
+
+Package: geist-tools
+Architecture: amd64
+Version: 0.4.1~git20261208202251.4da547c+resolute1
+Priority: optional
+Section: utils
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 3979
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libgeist0 (>= 0.4.1~git20261208202251.4da547c+resolute1), libgif7 (>= 5.1), libstdc++6 (>= 13.1)
+Filename: pool/unstable/resolute/geist-tools_0.4.1~git20261208202251.4da547c+resolute1_amd64.deb
+Size: 1574332
+MD5sum: fb2fe5a7f6e5a3539b665257f72d5be0
+SHA1: 3bd31e08ae763544fdade245bcfc15520adb4fa8
+SHA256: b51e87f7694b7ffee33c0f7981fd11a8f6bd1f89438a261456f98546e01d1361
+SHA512: 6f44400e31289a84c23aeaed792c10d35a933fc1c82dab4808b1d364d0c457a84c06d5dd84c85d9079aaed0974a04d315c7f237b3553b6ccde62f3197bf49401
+Homepage: https://github.com/cyberdotgent/geist
+Description: command-line tools for IBM BookManager BOO books
+ Tools for inspecting and converting BOO books:
+ .
+  * booinfo   - book metadata
+  * bootoc    - table of contents
+  * boorsrc   - list and extract stored images
+  * boorender - render a topic to Markdown or HTML
+  * bootrace  - trace rendered output back to the source bytes
+  * boo2git   - export a whole book to a folder tree
+
+Package: geist-tools
+Architecture: amd64
+Version: 0.4.2~git20261209132025.dc310a9+resolute1
+Priority: optional
+Section: utils
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 3963
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libgeist0 (>= 0.4.2~git20261209132025.dc310a9+resolute1), libgif7 (>= 5.1), libstdc++6 (>= 13.1)
+Filename: pool/unstable/resolute/geist-tools_0.4.2~git20261209132025.dc310a9+resolute1_amd64.deb
+Size: 1569384
+MD5sum: 887e34e4a76727a491a8ef559dc43eb0
+SHA1: 458ec2076db7691ee5bbb01db09d3a33eb4129d2
+SHA256: 121c93e1f1845eddc4767410e301d8a3d50b2bf0728eaf055466172f4990bb54
+SHA512: 90265b42fae09353a23e244b9fa4cb50174b54965bfc6993f73534c3c55e1652b43746914a24943139aa7cab2c28c1a5473a902d9cf35b0620c62d67f3758794
+Homepage: https://github.com/cyberdotgent/geist
+Description: command-line tools for IBM BookManager BOO books
+ Tools for inspecting and converting BOO books:
+ .
+  * booinfo   - book metadata
+  * bootoc    - table of contents
+  * boorsrc   - list and extract stored images
+  * boorender - render a topic to Markdown or HTML
+  * bootrace  - trace rendered output back to the source bytes
+  * boo2git   - export a whole book to a folder tree
+
+Package: libapache2-mod-geist
+Architecture: amd64
+Version: 0.4.0~git20261208165313.6ac8a0f+resolute1
+Priority: optional
+Section: httpd
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 514
+Depends: libapr1t64 (>= 1.3.3), libaprutil1t64 (>= 1.2.7+dfsg), libc6 (>= 2.33), libgcc-s1 (>= 3.3.1), libgeist0 (>= 0.4.0~git20261208165313.6ac8a0f+resolute1), libstdc++6 (>= 11), apache2
+Filename: pool/unstable/resolute/libapache2-mod-geist_0.4.0~git20261208165313.6ac8a0f+resolute1_amd64.deb
+Size: 188278
+MD5sum: e10adc7cfb606bbcb3eb846516dbbab4
+SHA1: 2d123e8f97fa4e9af0fd422eb5d0517c53af29fa
+SHA256: 8a8576a4b5c6ceb7e7fdccf81a026b5b4e28e56609189a438e66e70a9ca38f5f
+SHA512: 86737145f112b35c0d7fa134bd3fdfed42204949df186fc4b4acb169ecae1650af26dbcf076a12644ee8a9d00ef36353ac285483c8190e7f90fbd83c70332f6a
+Homepage: https://github.com/cyberdotgent/geist
+Description: Apache module serving IBM BookManager BOO books
+ mod_geist serves a BOO book over HTTP. A book is addressed by its own path,
+ so a book in the document root is browsable without any registration or
+ conversion step, and its topics, stored images and the file itself hang
+ below that path.
+ .
+ With BooIndex enabled a directory of books lists itself, after BookManager
+ BookServer's bookshelf page.
+
+Package: libapache2-mod-geist
+Architecture: amd64
+Version: 0.4.0~git20261208175414.10ffb29+resolute1
+Priority: optional
+Section: httpd
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 514
+Depends: libapr1t64 (>= 1.3.3), libaprutil1t64 (>= 1.2.7+dfsg), libc6 (>= 2.33), libgcc-s1 (>= 3.3.1), libgeist0 (>= 0.4.0~git20261208175414.10ffb29+resolute1), libstdc++6 (>= 11), apache2
+Filename: pool/unstable/resolute/libapache2-mod-geist_0.4.0~git20261208175414.10ffb29+resolute1_amd64.deb
+Size: 190438
+MD5sum: 112bff9a714e84b5e368d48786ddf7f1
+SHA1: d31a2ee1818c5df7a7b1746fefb1f7f450a47ffe
+SHA256: 38a64719c529cd81b6a17db63b9e4f01768124144edebad8f7f0c117ef56623a
+SHA512: ca37bc4c3a56e533ee84db28b8fb66e93e6c18d1b88869153ac2cca1420afefb265acce043da52b58843b65b88f85248ec9292b85dc64d64651dd82227b8795f
+Homepage: https://github.com/cyberdotgent/geist
+Description: Apache module serving IBM BookManager BOO books
+ mod_geist serves a BOO book over HTTP. A book is addressed by its own path,
+ so a book in the document root is browsable without any registration or
+ conversion step, and its topics, stored images and the file itself hang
+ below that path.
+ .
+ With BooIndex enabled a directory of books lists itself, after BookManager
+ BookServer's bookshelf page.
+
+Package: libapache2-mod-geist
+Architecture: amd64
+Version: 0.4.1~git20261208184045.ef4059f+resolute1
+Priority: optional
+Section: httpd
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 514
+Depends: libapr1t64 (>= 1.3.3), libaprutil1t64 (>= 1.2.7+dfsg), libc6 (>= 2.33), libgcc-s1 (>= 3.3.1), libgeist0 (>= 0.4.1~git20261208184045.ef4059f+resolute1), libstdc++6 (>= 11), apache2
+Filename: pool/unstable/resolute/libapache2-mod-geist_0.4.1~git20261208184045.ef4059f+resolute1_amd64.deb
+Size: 190664
+MD5sum: 635e70fd833dbe4c65c8eb26d5e72626
+SHA1: ef9246eaeb9a3671ff3b06af4edee6767986c34e
+SHA256: 4521ea69aed85feeb99218ddf9c694b916bd5c15a50cdf8e2d40d2f303a33769
+SHA512: e0191857360fd352fd1eb2ecf5be0e5be3e72f0e22dfac77f12dfb466ae1d0919bb305477cb402e86a178cecd06a466a8f1cdbaf292f01cc70f9f554858f9913
+Homepage: https://github.com/cyberdotgent/geist
+Description: Apache module serving IBM BookManager BOO books
+ mod_geist serves a BOO book over HTTP. A book is addressed by its own path,
+ so a book in the document root is browsable without any registration or
+ conversion step, and its topics, stored images and the file itself hang
+ below that path.
+ .
+ With BooIndex enabled a directory of books lists itself, after BookManager
+ BookServer's bookshelf page.
+
+Package: libapache2-mod-geist
+Architecture: amd64
+Version: 0.4.1~git20261208202251.4da547c+resolute1
+Priority: optional
+Section: httpd
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 514
+Depends: libapr1t64 (>= 1.3.3), libaprutil1t64 (>= 1.2.7+dfsg), libc6 (>= 2.33), libgcc-s1 (>= 3.3.1), libgeist0 (>= 0.4.1~git20261208202251.4da547c+resolute1), libstdc++6 (>= 11), apache2
+Filename: pool/unstable/resolute/libapache2-mod-geist_0.4.1~git20261208202251.4da547c+resolute1_amd64.deb
+Size: 190696
+MD5sum: 1518179e3e793d8bec5e9b232ef027ed
+SHA1: 40a204921232f37b13cc4b73de18d31c81ffe54e
+SHA256: 0aae66686fda21e81bcae4b59629806ef033fc3cc6e97060737e13bd63c8d957
+SHA512: f57f09d15b9fb928f4ff28a82d104dfcec75158935f0c1fd19825d7425132c0a77be23546bd76422b7ffedaedd0d414be66d5a7ef84f7aea4437ada0139efd55
+Homepage: https://github.com/cyberdotgent/geist
+Description: Apache module serving IBM BookManager BOO books
+ mod_geist serves a BOO book over HTTP. A book is addressed by its own path,
+ so a book in the document root is browsable without any registration or
+ conversion step, and its topics, stored images and the file itself hang
+ below that path.
+ .
+ With BooIndex enabled a directory of books lists itself, after BookManager
+ BookServer's bookshelf page.
+
+Package: libapache2-mod-geist
+Architecture: amd64
+Version: 0.4.2~git20261209132025.dc310a9+resolute1
+Priority: optional
+Section: httpd
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 514
+Depends: libapr1t64 (>= 1.3.3), libaprutil1t64 (>= 1.2.7+dfsg), libc6 (>= 2.33), libgcc-s1 (>= 3.3.1), libgeist0 (>= 0.4.2~git20261209132025.dc310a9+resolute1), libstdc++6 (>= 11), apache2
+Filename: pool/unstable/resolute/libapache2-mod-geist_0.4.2~git20261209132025.dc310a9+resolute1_amd64.deb
+Size: 190974
+MD5sum: 27b5d0ea9edeea7adb49a6e62fccdf9b
+SHA1: 89832a324ad460f8d16816ffbdea7ecbaabf963f
+SHA256: c8186cc607e3d4fd9728fa046fdfc40785beda4d7a89f1cb21db0c18a2ca1472
+SHA512: e2941aa49580e6932733b0b237f8a2f359c5670eecbe5da736cb19e714ecd66e5d8eb48d966b34f46f08aaf9cb2e67b4b99ac449329e1b2f8e41667d51afa88e
+Homepage: https://github.com/cyberdotgent/geist
+Description: Apache module serving IBM BookManager BOO books
+ mod_geist serves a BOO book over HTTP. A book is addressed by its own path,
+ so a book in the document root is browsable without any registration or
+ conversion step, and its topics, stored images and the file itself hang
+ below that path.
+ .
+ With BooIndex enabled a directory of books lists itself, after BookManager
+ BookServer's bookshelf page.
+
+Package: libgeist-dev
+Architecture: amd64
+Version: 0.4.0~git20261208165313.6ac8a0f+resolute1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 79
+Depends: libgeist0 (= 0.4.0~git20261208165313.6ac8a0f+resolute1)
+Filename: pool/unstable/resolute/libgeist-dev_0.4.0~git20261208165313.6ac8a0f+resolute1_amd64.deb
+Size: 20550
+MD5sum: 3d4cda006ca4a894fd3979a9d2754849
+SHA1: e9bb3c460a69f05d20d4833af1f2c2ce2d2c1238
+SHA256: 5d58ad67b216c407e64e39652a85e36a5dee342c59666f364542cabdfb57e245
+SHA512: 9fe9db0f673d7664f70c98837686b2fd2438723fc772fdb68ceba39341517cc547e4e3760c9be9615370b6b47f814b78713867fb4df35ad3d671ed6003ddd50f
+Homepage: https://github.com/cyberdotgent/geist
+Description: library for reading IBM BookManager BOO books - development files
+ libgeist parses an IBM BookManager BOO container and renders its topics to
+ Markdown or HTML.
+ .
+ This package contains the headers and the CMake package configuration
+ needed to build against libgeist. There is no static library: linking
+ libgeist statically is a build-from-source arrangement, and shipping the
+ archive made this package larger than every other one combined.
+
+Package: libgeist-dev
+Architecture: amd64
+Version: 0.4.0~git20261208175414.10ffb29+resolute1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 80
+Depends: libgeist0 (= 0.4.0~git20261208175414.10ffb29+resolute1)
+Filename: pool/unstable/resolute/libgeist-dev_0.4.0~git20261208175414.10ffb29+resolute1_amd64.deb
+Size: 20980
+MD5sum: 32198b4a5b8f0fd0bca8c04dc7a0aa61
+SHA1: 1192e1787030457321f4bb89b096384d2648a25e
+SHA256: 720e98b0f6c2fc78e24f62ec0d1fd4980a110259bc17629aba62b876a4de61c4
+SHA512: 52fabce6433c652d2eb1af0d95d465107ac841aa9e1114360a5ee8a60e92a46da70a56b3a7ed3ee8b15ed31f69c2d9f4216197fa51cba32a50da23b75422d853
+Homepage: https://github.com/cyberdotgent/geist
+Description: library for reading IBM BookManager BOO books - development files
+ libgeist parses an IBM BookManager BOO container and renders its topics to
+ Markdown or HTML.
+ .
+ This package contains the headers and the CMake package configuration
+ needed to build against libgeist. There is no static library: linking
+ libgeist statically is a build-from-source arrangement, and shipping the
+ archive made this package larger than every other one combined.
+
+Package: libgeist-dev
+Architecture: amd64
+Version: 0.4.1~git20261208184045.ef4059f+resolute1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 80
+Depends: libgeist0 (= 0.4.1~git20261208184045.ef4059f+resolute1)
+Filename: pool/unstable/resolute/libgeist-dev_0.4.1~git20261208184045.ef4059f+resolute1_amd64.deb
+Size: 21164
+MD5sum: aa4b2ca4b9c860a643a26303c663f045
+SHA1: b8f9a7dbb32094ae61d617feb78b9aaba40fed67
+SHA256: e6d14bf8013f8a2f79e4e5d638174e8f4eadd6772897aad47286507cac835dcc
+SHA512: cd75827bf3c05581a0c2066937e45e24f4b4a00d490ed6146f38d0d2c3b88fd8eec34881856a04b12d43279670222f8f1795eec0b5e3a94c508fa558c2d038f3
+Homepage: https://github.com/cyberdotgent/geist
+Description: library for reading IBM BookManager BOO books - development files
+ libgeist parses an IBM BookManager BOO container and renders its topics to
+ Markdown or HTML.
+ .
+ This package contains the headers and the CMake package configuration
+ needed to build against libgeist. There is no static library: linking
+ libgeist statically is a build-from-source arrangement, and shipping the
+ archive made this package larger than every other one combined.
+
+Package: libgeist-dev
+Architecture: amd64
+Version: 0.4.1~git20261208202251.4da547c+resolute1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 80
+Depends: libgeist0 (= 0.4.1~git20261208202251.4da547c+resolute1)
+Filename: pool/unstable/resolute/libgeist-dev_0.4.1~git20261208202251.4da547c+resolute1_amd64.deb
+Size: 21170
+MD5sum: 70e7c929a0104ed8136ea9d7535746c0
+SHA1: b75fd756d2b0ec1b5776e8e063686bc0f97c4b96
+SHA256: 621c77ccd8441b0d8443977ccd823a93be95c9c702b9ae1ce0d1a6a8bb6beddd
+SHA512: 1b0ba09ee67323690beeb8845f548b73f71be0214912941a1e2e67d1d74e9b0263f372402111b2d0089746fa6291f2e8c387598cd6ae72897b7d5c96d79be51a
+Homepage: https://github.com/cyberdotgent/geist
+Description: library for reading IBM BookManager BOO books - development files
+ libgeist parses an IBM BookManager BOO container and renders its topics to
+ Markdown or HTML.
+ .
+ This package contains the headers and the CMake package configuration
+ needed to build against libgeist. There is no static library: linking
+ libgeist statically is a build-from-source arrangement, and shipping the
+ archive made this package larger than every other one combined.
+
+Package: libgeist-dev
+Architecture: amd64
+Version: 0.4.2~git20261209132025.dc310a9+resolute1
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 80
+Depends: libgeist0 (= 0.4.2~git20261209132025.dc310a9+resolute1)
+Filename: pool/unstable/resolute/libgeist-dev_0.4.2~git20261209132025.dc310a9+resolute1_amd64.deb
+Size: 21468
+MD5sum: e544df1268c867b1a7c3c66fb174244d
+SHA1: 7cab64e377d7853700d8f18ab95372758978f3cb
+SHA256: 577cf7aaa982f41ab35c072d1e37f82a742736a3943a31edde083a3dc22af19e
+SHA512: 9b35007ff1d49ea176d42622c43065d8a7d5ca598f5fc709c8740492297505266cbe22883bd3a1367faebb4c9fc18805620262aa6d66480c4239b411704f0ade
+Homepage: https://github.com/cyberdotgent/geist
+Description: library for reading IBM BookManager BOO books - development files
+ libgeist parses an IBM BookManager BOO container and renders its topics to
+ Markdown or HTML.
+ .
+ This package contains the headers and the CMake package configuration
+ needed to build against libgeist. There is no static library: linking
+ libgeist statically is a build-from-source arrangement, and shipping the
+ archive made this package larger than every other one combined.
+
+Package: libgeist0
+Architecture: amd64
+Version: 0.4.0~git20261208165313.6ac8a0f+resolute1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 4028
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libgif7 (>= 5.1), libpng16-16t64 (>= 1.6.46), libstdc++6 (>= 11)
+Filename: pool/unstable/resolute/libgeist0_0.4.0~git20261208165313.6ac8a0f+resolute1_amd64.deb
+Size: 1526904
+MD5sum: 2e6bac46d6881ac5a485b029f72984f8
+SHA1: 86528293790d32b8a43d16528561056e0f4d4702
+SHA256: 561709cbedbbf069a941f3d6e505a0a0b3699dcb2d7df6268bbcd75c21954736
+SHA512: 5e325796fefbbc313bd2b6c2bad32acfc9fb286c8ac40bfa04c01442783873bd02e4f5ea298f68b401f47749381cf3374e8281bf174a28afd8d151ee484fa24f
+Homepage: https://github.com/cyberdotgent/geist
+Description: library for reading IBM BookManager BOO books
+ libgeist parses an IBM BookManager BOO container and renders its topics to
+ Markdown or HTML. It is self-contained: it decides nothing about
+ presentation, and a consumer supplies the link resolvers, the page chrome
+ and the URL space it wants.
+ .
+ This package contains the shared library.
+
+Package: libgeist0
+Architecture: amd64
+Version: 0.4.0~git20261208175414.10ffb29+resolute1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 4028
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libgif7 (>= 5.1), libpng16-16t64 (>= 1.6.46), libstdc++6 (>= 11)
+Filename: pool/unstable/resolute/libgeist0_0.4.0~git20261208175414.10ffb29+resolute1_amd64.deb
+Size: 1526844
+MD5sum: 3890ed912f488dcb365e2cb09c696db8
+SHA1: 026ebe55cb2e20c73db77600e67f90d7b71d0c3c
+SHA256: 0d33785cb9855daa5f47591182c53938e8dd12546b1c1e365c29e707f6cf667a
+SHA512: 91d2de404b250c0608a6d9fa2742154839fb10db22c6acde7892ed421dd1886f73c17fb5cc43d5916e91e875b803dffb3da55c7379809cf28d2211f291d11379
+Homepage: https://github.com/cyberdotgent/geist
+Description: library for reading IBM BookManager BOO books
+ libgeist parses an IBM BookManager BOO container and renders its topics to
+ Markdown or HTML. It is self-contained: it decides nothing about
+ presentation, and a consumer supplies the link resolvers, the page chrome
+ and the URL space it wants.
+ .
+ This package contains the shared library.
+
+Package: libgeist0
+Architecture: amd64
+Version: 0.4.1~git20261208184045.ef4059f+resolute1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 4028
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libgif7 (>= 5.1), libpng16-16t64 (>= 1.6.46), libstdc++6 (>= 11)
+Filename: pool/unstable/resolute/libgeist0_0.4.1~git20261208184045.ef4059f+resolute1_amd64.deb
+Size: 1527060
+MD5sum: eca1c4074d6f5a09d11052c2b591f8d5
+SHA1: 4ba8488f069b5c0fdc0c6458412d9be6f81fa44f
+SHA256: f1ccd6f9e7eb628e411114cec36854f23b1d756af5a8205b6de1d575fd4c498a
+SHA512: 1c0d2f2dcf2e53a6b2ad7e7d147690ecd37f8c428bd9e040700f9d5adbe8dec61c35747d1e3e313277cbf4567e652dde571236b6e9ea7389dbfe7b54b5f0133d
+Homepage: https://github.com/cyberdotgent/geist
+Description: library for reading IBM BookManager BOO books
+ libgeist parses an IBM BookManager BOO container and renders its topics to
+ Markdown or HTML. It is self-contained: it decides nothing about
+ presentation, and a consumer supplies the link resolvers, the page chrome
+ and the URL space it wants.
+ .
+ This package contains the shared library.
+
+Package: libgeist0
+Architecture: amd64
+Version: 0.4.1~git20261208202251.4da547c+resolute1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 4028
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libgif7 (>= 5.1), libpng16-16t64 (>= 1.6.46), libstdc++6 (>= 11)
+Filename: pool/unstable/resolute/libgeist0_0.4.1~git20261208202251.4da547c+resolute1_amd64.deb
+Size: 1526948
+MD5sum: 49d704cf00d694ee3882ee2f883ce37a
+SHA1: 9240a5a48db83c8d6a59f7784bb84a12aa4ef405
+SHA256: b001e3020056ef3e84c1db32aeda00eb9f749e5bd7c418c336862418b4b99745
+SHA512: fe03f615034b1fdb3ca9101227e89d125e1d0e31fb8a9ee53c1ef5cc65a39bd382c763e41c334be9300cacfd0f283f20cdd10c43774d40a98a097ed48562abd1
+Homepage: https://github.com/cyberdotgent/geist
+Description: library for reading IBM BookManager BOO books
+ libgeist parses an IBM BookManager BOO container and renders its topics to
+ Markdown or HTML. It is self-contained: it decides nothing about
+ presentation, and a consumer supplies the link resolvers, the page chrome
+ and the URL space it wants.
+ .
+ This package contains the shared library.
+
+Package: libgeist0
+Architecture: amd64
+Version: 0.4.2~git20261209132025.dc310a9+resolute1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: geist
+Maintainer: Yvan Janssens <yvanj@cyber.gent>
+Installed-Size: 4028
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libgif7 (>= 5.1), libpng16-16t64 (>= 1.6.46), libstdc++6 (>= 11)
+Filename: pool/unstable/resolute/libgeist0_0.4.2~git20261209132025.dc310a9+resolute1_amd64.deb
+Size: 1529024
+MD5sum: 18de76cebca302f72b39afab4e9928c4
+SHA1: e0bbaaf0953eaf439779ff037e266f404a3f366b
+SHA256: 10fa86de5bfb537595d8bd2d67b3f56740ae240d09b58a6d957b37535bcfc731
+SHA512: 1fd8db20f7a5d5372de888712daefe122ba3f5fa547b89dad8e184c9c8f5443dcf737111380c3f98b502a5b4e614f043747f248f5ee3e533cf7bcd9269e72f40
+Homepage: https://github.com/cyberdotgent/geist
+Description: library for reading IBM BookManager BOO books
+ libgeist parses an IBM BookManager BOO container and renders its topics to
+ Markdown or HTML. It is self-contained: it decides nothing about
+ presentation, and a consumer supplies the link resolvers, the page chrome
+ and the URL space it wants.
+ .
+ This package contains the shared library.
+

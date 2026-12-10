@@ -1,0 +1,40 @@
+Architectures: amd64
+Codename: bookworm
+Components: stable unstable
+Date: Thu, 10 Dec 2026 14:12:31 +0000
+Description: IBM BookManager BOO tools
+Label: Geist
+Origin: Geist
+Suite: bookworm
+MD5Sum:
+ 637548477df46c1d1a4fdb0b6afbb2c0             3366 Release
+ e579556900d82a2513b62659aa54b867            51216 stable/binary-amd64/Packages
+ f9dd9806696f60b11a06e7ff3149d819            10132 stable/binary-amd64/Packages.gz
+ 867fb358e772e33da6b16983bd78aeff               83 stable/binary-amd64/Release
+ fe89f437cc15cfebbe2affd4ffe49a39            30375 unstable/binary-amd64/Packages
+ d9fc59bb017f6b3120c259cf13bdde63             6367 unstable/binary-amd64/Packages.gz
+ ead682f6528ab1491f2a5ca7dd9a4857               85 unstable/binary-amd64/Release
+SHA1:
+ 3fd63d8068d665dd191200b37c2781fbde8004a5             3366 Release
+ f227524abe18a2e0a3d22047703441b7bcebc90e            51216 stable/binary-amd64/Packages
+ 7702ddbf75ca30dff31ecb6cfafcf04306d1bd7c            10132 stable/binary-amd64/Packages.gz
+ 72b969c5da0c2a35513e3e93fdde31baf1f60533               83 stable/binary-amd64/Release
+ 052df98404472ff79de788fb5557e935b7f4a740            30375 unstable/binary-amd64/Packages
+ 0fd70afad670b84c2361a4cc059f1e3c80d20ecb             6367 unstable/binary-amd64/Packages.gz
+ c3d553dd129b302ea04d0d795072ad3f58bc3a53               85 unstable/binary-amd64/Release
+SHA256:
+ b4eca6b00d5a8a75c89747067456989d6a184d6b4d22381d0896d22517094b5d             3366 Release
+ 1e84426e34b3f890b779c3a0eb25c1fa37ca19e926ffaafdfaed4d376f01a095            51216 stable/binary-amd64/Packages
+ fc6d8b013c129e4aa75e562322d0280fcda5eff11618b54a81970258a1e0b2ed            10132 stable/binary-amd64/Packages.gz
+ 4c86173ec2a7f91a68c6e67b3380d072203c5fd1d5cfa6bbfec92aa2c763b791               83 stable/binary-amd64/Release
+ 7b5fca5e04836da2dcb8f241de7966b4790b9f174214f11460ae474c3ab1c7a8            30375 unstable/binary-amd64/Packages
+ 9fa93a44eb771dd21f2dd420ae6eb9e2e69ccbae30d44e57ea81f05a00c2a206             6367 unstable/binary-amd64/Packages.gz
+ 232a970a9f4dcde966c579ec3364a4c20c39da78f937ce39932f09b49b0e303c               85 unstable/binary-amd64/Release
+SHA512:
+ b82c2083e9523a73c7f48b405d9eddb6e3b4cf90e12099b9cf5cc160577084f08cc740a0c7eba9711acc433b921fafb1840b4066ff4a68a21311e1adb415abaf             3366 Release
+ b7d1a6b9583527b657d923da3c899105ea4ba7999f6244ee92b97429a6442ab652f80d78e6d28022f3b3605134a51dd2236b96678b5594f9172e7804f2ba3a49            51216 stable/binary-amd64/Packages
+ 7e21502ba4ac35a517230484a1e2c74f330326a35d173a29fc06a410abfd02f9f3999ec39694e5e4de20b8c09727d47427f1c7dc2ffa85efd591a31a100589f0            10132 stable/binary-amd64/Packages.gz
+ 636c0201e0c020f6ea17b580e70a56b4a8b670e9ccc86fb0d2c943ab1dba0da62a9421e2522f9123700ae359ed96772337621b13897e46310637eee74446de20               83 stable/binary-amd64/Release
+ 78d828fb856fa6827fcac765c13ea5d09700a1319abaa3eb0a09933dbc757217520706183e2d365524b09cd2985cd809e52cb1a0f6b094a6c396ddab12e2e2b7            30375 unstable/binary-amd64/Packages
+ 0494381655bc690b99617e4b76a3adb7a0f589d9bc291a4a997d2c664f6adb6ace17fe6f8d13319a3f9885dbd98af3e6a5fcb06e5f422c5089e28f843de5a7e2             6367 unstable/binary-amd64/Packages.gz
+ 2f798b51f99ac6f893e04997dea8e8feb836748c005a391204764d018dcab90470e9a8875866a970d975713dd68ceac9f2130c80a88e9177037c754d31a1ca3a               85 unstable/binary-amd64/Release
