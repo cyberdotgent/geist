@@ -82,7 +82,8 @@ void chapter_menu(const std::vector<std::string>& skip, bool admitted,
                   const std::string& level = ":H0",
                   bool spelled_length = false, bool trailing_text = false,
                   const std::string& item_length_spelling = "",
-                  const std::vector<std::string>& trailing_index = {}) {
+                  const std::vector<std::string>& trailing_index = {},
+                  const std::string& menu_anchor = "") {
   RecordBuilder builder;
   builder.line({words("sh1.0")});
   builder.line({words("ctopicn"), words("22")});
@@ -104,6 +105,7 @@ void chapter_menu(const std::vector<std::string>& skip, bool admitted,
   builder.line({words("cmenu")});
   builder.line({words("cmitem"), words("1.1"), words("Preparing"),
                 words("your"), words("application"), words("to"), words("run")});
+  if (!menu_anchor.empty()) builder.line({words("SR" + menu_anchor)});
   const auto item_length = builder.record.tokens.size();
   builder.line({words("cmitem"), words("1.2"), words("Language"), words("considerations")});
   if (!item_length_spelling.empty())
@@ -149,6 +151,12 @@ void chapter_menu(const std::vector<std::string>& skip, bool admitted,
   require(html.find("1 p") == std::string::npos && html.find("c.sp") == std::string::npos &&
               html.find("visible") == std::string::npos,
           "spacing operands leaked into HTML: " + html);
+  if (item_length_spelling.size() > 2)
+    require(html.find(item_length_spelling.substr(2)) == std::string::npos,
+            "a length byte's spelling leaked into HTML: " + html);
+  if (!menu_anchor.empty())
+    require(html.find("id=\"" + menu_anchor + "\"") != std::string::npos,
+            "the anchor on its own line in the menu was lost: " + html);
 }
 }
 int main() {
@@ -169,6 +177,12 @@ int main() {
   // (DT 19990312111603) lists every item and nothing else.
   chapter_menu({"1"}, true, ":H1", false, false, "cbacklevel");
   chapter_menu({"1"}, true, ":H1", false, false, "CPARENT");
+  // Nor does one spelled like an `SR` anchor: SA22-7821-13 PREFACE.2 record
+  // 83 token 131 (encoded value 28) frames the 28-byte row `cmitem PREFACE.2.2
+  // ...` and spells `srhdrp069e`.  An anchor control that opens a display line
+  // of its own between two items still names its anchor.
+  chapter_menu({"1"}, true, ":H1", false, false, "srhdrp069e");
+  chapter_menu({"1"}, true, ":H1", false, false, "", {}, "HDRMENU");
   // A subject-index line after the menu whose term has a word spelled like
   // an `SR` anchor control: LAA5MST 1.3.9.1 record 228 line 40 `SI synonyms
   // used to sort FILELIST, SRECF`, qb3agz01 3.6.1.3 record 1441 line 28 `SI
