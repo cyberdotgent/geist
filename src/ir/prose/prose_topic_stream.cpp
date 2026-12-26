@@ -1954,7 +1954,12 @@ bool collect_stream(const std::vector<DecodedLogicalRecordSource>& records,
           build.trailing_index_terms.push_back(std::move(term));
           continue;
         }
+        // A row's length byte that spells an anchor names nothing: SA22-7821-13
+        // PREFACE.2 record 83 token 131 is the byte 28 that frames the 28-byte
+        // row `cmitem PREFACE.2.2 ...` and spells `srhdrp069e`.  It owns no
+        // operand token and falls through to the length byte branch below.
         if (segment.kind == BookControlKind::structural && !segment.malformed &&
+            !is_display_line_length_opcode(record, segment) &&
             lower_opcode.rfind("sr", 0) == 0 &&
             !reserved_structural(lower_opcode) &&
             valid_anchor_id(segment.opcode.substr(2))) {
